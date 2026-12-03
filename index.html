@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erased</title>
+<style>
+:root{--sky:#cfe3ee;--rock:#2b2a2a;--foam:#f4fbff;--sea:#0e6b7e;--deep:#031521;}
+*{box-sizing:border-box;margin:0}
+html,body{background:#000;overflow-x:hidden}
+body{font-family:Georgia,"Times New Roman",serif;color:#fff}
+#world{position:relative;width:100%;overflow:hidden;
+ background:linear-gradient(180deg,
+  #a9c9dc 0%,#7fa9c0 3%,#4f7d96 8%,#3e6b83 20%,#2f6f86 36%,
+  #1b7f93 40%,#0e6b7e 44%,#0a4a63 52%,#06304a 62%,#031521 76%,#000 90%,#000 100%)}
+/* ---- waterfall: a trapezoid that widens into a wall of water ---- */
+#fall{position:absolute;left:0;right:0;top:4%;height:36%;
+ clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);overflow:hidden}
+.streak{position:absolute;inset:0;background-size:100% 100%;mix-blend-mode:screen}
+#s1{background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 11px,rgba(180,225,240,.25) 19px,rgba(255,255,255,0) 26px);
+ filter:url(#flow) blur(.6px);animation:down 1.6s linear infinite;background-size:100% 400px}
+#s2{background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 13px,rgba(255,255,255,.5) 14px,rgba(255,255,255,0) 17px,rgba(120,190,215,.35) 31px,rgba(255,255,255,0) 40px);
+ filter:url(#flow) blur(1.4px);animation:down 1.05s linear infinite;background-size:100% 300px;opacity:.8}
+#s3{background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.28) 40%,rgba(200,235,245,.5));}
+@keyframes down{to{background-position:0 400px}}
+#fall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,30,50,.55),transparent 22%,transparent 78%,rgba(0,30,50,.55))}
+/* ---- cliff ---- */
+.cliff{position:absolute;top:0;height:7%;background:
+ radial-gradient(ellipse at 30% 20%,#5a5753,transparent 55%),linear-gradient(180deg,#3a3835,#1b1a19);
+ box-shadow:inset 0 -30px 50px rgba(0,0,0,.6)}
+#cl{left:0;width:47%;clip-path:polygon(0 0,100% 0,97% 40%,100% 62%,96% 100%,0 100%)}
+#cr{right:0;width:47%;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%,0 60%,3% 38%)}
+#man{position:absolute;left:calc(47% - 128px);top:calc(7% * 0 + 0px);width:130px;z-index:6}
+/* ---- ocean ---- */
+#ocean{position:absolute;left:0;right:0;top:38%;height:22%;pointer-events:none;z-index:4}
+#ocean video,#ocean .fallback{width:100%;height:100%;object-fit:cover;display:block;
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+ mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mix-blend-mode:screen;opacity:.85}
+#ocean .fallback{background:conic-gradient(from 0deg at 50% 50%,#ff2bd6,#18f0ff,#ffe600,#7a2bff,#ff2bd6);
+ filter:blur(40px) hue-rotate(0deg);animation:hue 8s linear infinite;opacity:.45}
+@keyframes hue{to{filter:blur(40px) hue-rotate(360deg)}}
+#foam{position:absolute;left:0;right:0;top:calc(38% - 90px);height:180px;z-index:3;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.4) 40%,transparent 70%);filter:blur(10px)}
+/* ---- objects ---- */
+.obj{position:absolute;z-index:5;cursor:help;transform:translate(-50%,-50%);
+ filter:drop-shadow(0 8px 10px rgba(0,20,35,.45));transition:filter .2s}
+.obj:hover{filter:drop-shadow(0 0 14px rgba(255,255,255,.9));z-index:9}
+.obj canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.obj.sink{animation:bob var(--t,6s) ease-in-out infinite alternate}
+@keyframes bob{from{margin-top:-8px}to{margin-top:14px}}
+/* ---- fixed overlays ---- */
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:20;
+ background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55));}
+#grain{position:fixed;inset:-50%;pointer-events:none;z-index:21;opacity:.12;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+ animation:grain .4s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+#static{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-events:none;opacity:0;image-rendering:pixelated}
+#tip{position:fixed;z-index:50;max-width:300px;padding:12px 14px;pointer-events:none;opacity:0;
+ background:rgba(250,252,253,.94);color:#1a1a1a;font-size:13px;line-height:1.5;border:1px solid #9bb;
+ box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .15s}
+#tip b{display:block;font-size:15px;margin-bottom:4px}
+#tip.dark{background:rgba(5,10,12,.92);color:#8fd;border-color:#264;font-family:monospace}
+#sign{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);z-index:30;text-align:center;
+ font-family:monospace;color:#9cf;background:none;border:2px solid #9cf;padding:14px 18px;cursor:pointer;
+ font-size:14px;opacity:.8;letter-spacing:.04em}
+#sign:hover{opacity:1;background:#9cf;color:#000}
+#sign::before{content:"";position:absolute;left:50%;bottom:100%;width:4px;height:50px;background:#9cf;transform:translateX(-50%)}
+#intro{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:7;font-size:15px;letter-spacing:.06em;text-shadow:0 2px 10px #000;opacity:.9;text-align:center}
+@media(prefers-reduced-motion:reduce){.streak,#grain,.obj.sink,#ocean .fallback{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="flow"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter></svg>
+
+<div id="world">
+  <div id="cl" class="cliff"></div><div id="cr" class="cliff"></div>
+
+  <!-- the man: swap for your own cutout PNG if you like -->
+  <svg id="man" viewBox="0 0 130 150"><g fill="#0d0d0d">
+    <circle cx="48" cy="22" r="12"/><path d="M34 38 Q48 32 62 40 L66 92 L52 92 L50 120 L56 150 L40 150 L34 100 Z"/>
+    <path d="M60 46 L98 62 L92 70 L58 58Z"/></g>
+    <g><path d="M88 52 L128 62 L120 100 L84 90Z" fill="#8a5a2b" stroke="#3b2410" stroke-width="3"/><ellipse cx="108" cy="57" rx="22" ry="6" fill="#3b2410"/></g></svg>
+  <div id="intro">scroll down</div>
+
+  <div id="fall"><div class="streak" id="s1"></div><div class="streak" id="s2"></div><div class="streak" id="s3"></div></div>
+  <div id="foam"></div>
+  <div id="ocean">
+    <!-- put your video in src. It fades to transparent at top and bottom. -->
+    <video id="vid" src="" autoplay muted loop playsinline></video>
+    <div class="fallback" id="fb"></div>
+  </div>
+  <button id="sign" aria-label="Scroll back to the top">▲ way up ▲<br>this way</button>
+</div>
+
+<div id="vignette"></div><div id="grain"></div><canvas id="static"></canvas><div id="tip"></div>
+
+<script>
+/* ===== settings you can edit ===== */
+const SCREENS = 14;                 // total page length in screen heights
+const OBJECTS = [                   // emoji = placeholder. Add img:"your.png" to use your own art
+  ["Umbrella","☂️"],["Chair","🪑"],["Telephone","☎️"],["Anchor","⚓"],["Piano","🎹"],["Toaster","🍞"],
+  ["Bicycle","🚲"],["Clock","🕰️"],["Guitar","🎸"],["Boot","🥾"],["Lamp","💡"],["Television","📺"],
+  ["Globe","🌐"],["Teapot","🫖"],["Typewriter","⌨️"],["Scissors","✂️"],["Trophy","🏆"],["Key","🔑"],
+  ["Ladder","🪜"],["Camera","📷"],["Rubber duck","🦆"],["Candle","🕯️"],["Bell","🔔"],["Hammer","🔨"]
+];
+const COUNT = 70;
+/* ================================= */
+const world=document.getElementById('world'),tip=document.getElementById('tip');
+let H=innerHeight*SCREENS; world.style.height=H+'px';
+const OCEAN=.38, rnd=(a,b)=>a+Math.random()*(b-a);
+const levelAt=f=>Math.max(0,Math.min(1,(f-OCEAN-.05)/.5));   // 0 above ocean, 1 deep
+
+/* --- objects --- */
+const items=[];
+function make(i){
+  const [name,glyph]=OBJECTS[i%OBJECTS.length];
+  let f = i<COUNT*.5 ? rnd(.05,.37) : i<COUNT*.75 ? rnd(.385,.46) : rnd(.46,.88);
+  const w=document.createElement('div'); w.className='obj'+(f>OCEAN?' sink':'');
+  const size=Math.round(26+Math.min(f,.46)*320+rnd(0,26));     // objects grow as you fall
+  w.style.cssText+=`width:${size}px;height:${size}px;top:${f*100}%;--t:${rnd(4,9)}s`;
+  const pile=f>.385&&f<.46;
+  const span=f<OCEAN?Math.min(.5,.04+f*1.25):(pile?.4:.45);    // wider spread as the water widens
+  w.style.left=(50+rnd(-span,span)*100)+'%';
+  const c=document.createElement('canvas'); c.width=c.height=256; w.appendChild(c);
+  world.appendChild(w);
+  const it={name,glyph,f,c,w,tier:-1,rot:rnd(-25,25)}; w.style.rotate=it.rot+'deg';
+  w.addEventListener('mouseenter',()=>show(it)); w.addEventListener('mousemove',move); w.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  items.push(it); draw(it,0);
+}
+function draw(it,tier){                       // tier 0..8: higher = more pixelated/broken
+  if(it.tier===tier)return; it.tier=tier;
+  const L=tier/8, res=Math.max(8,Math.round(256*Math.pow(1-L,2.2))); const c=it.c, x=c.getContext('2d');
+  const t=document.createElement('canvas'); t.width=t.height=res; const g=t.getContext('2d');
+  g.font=(res*.8)+'px serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(it.glyph,res/2,res/2+res*.04);
+  if(L>0){ const d=g.getImageData(0,0,res,res), p=d.data, k=Math.pow(L,1.6)*.85;
+    for(let i=3;i<p.length;i+=4){ if(Math.random()<k) p[i]=0; else if(L>.3){p[i-3]=p[i-3]*(1-L)|0; p[i-2]=Math.min(255,p[i-2]*(1-L*.5)+L*60)|0;} }
+    g.putImageData(d,0,0); }
+  x.imageSmoothingEnabled=L===0; x.clearRect(0,0,256,256); x.drawImage(t,0,0,256,256);
+}
+for(let i=0;i<COUNT;i++)make(i);
+
+/* --- wikipedia text that decays with depth --- */
+const cache={};
+async function info(it){
+  if(cache[it.name])return cache[it.name];
+  try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(it.name));
+    const j=await r.json(); return cache[it.name]=j.extract||'No entry.';}
+  catch(e){return cache[it.name]=it.name+' is a thing that people make, own, lose, and sometimes throw away.';}
+}
+const junk='█▓▒░#%&?¤§Ø0101';
+function corrupt(s,L){
+  if(L<.05)return s;
+  let w=s.split(' ');
+  if(L>.35)w=w.filter(()=>Math.random()>(L-.25)*.6);
+  if(L>.6)w=w.map(x=>Math.random()<L-.4?'█'.repeat(x.length):x);
+  return w.join(' ').split('').map(ch=>ch!==' '&&Math.random()<L*.55?junk[Math.random()*junk.length|0]:ch).join('');
+}
+async function show(it){
+  const L=levelAt(it.f); tip.className=L>.5?'dark':'';
+  tip.innerHTML=`<b>${corrupt(it.name,L*.8)}</b>…`; tip.style.opacity=1;
+  const t=await info(it); const short=t.split('. ').slice(0,2).join('. ');
+  tip.innerHTML=`<b>${corrupt(it.name,L*.8)}</b>${corrupt(short,L)}${L<.1?'<br><small style="opacity:.6">Source: Wikipedia</small>':''}`;
+}
+function move(e){tip.style.left=Math.min(innerWidth-320,e.clientX+16)+'px';tip.style.top=Math.min(innerHeight-160,e.clientY+16)+'px';}
+
+/* --- scroll-driven depth --- */
+const st=document.getElementById('static'),sx=st.getContext('2d');
+st.width=160;st.height=90;
+let ticking=false;
+function update(){
+  ticking=false;
+  const f=scrollY/(H-innerHeight), here=(scrollY+innerHeight/2)/H;
+  for(const it of items){ if(Math.abs(it.f-here)>.12)continue; draw(it,Math.round(levelAt(it.f)*8)); }
+  const L=levelAt(here);
+  document.getElementById('intro').style.opacity=Math.max(0,.9-scrollY/300);
+  st.style.opacity=Math.max(0,Math.min(1,(here-.86)/.08));
+  document.getElementById('grain').style.opacity=.12+L*.15;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}});
+addEventListener('resize',()=>{H=innerHeight*SCREENS;world.style.height=H+'px';update()});
+(function noise(){ if(+st.style.opacity>0){const d=sx.createImageData(160,90);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+  sx.putImageData(d,0,0);} setTimeout(()=>requestAnimationFrame(noise),50)})();
+
+/* --- ocean video fallback, back-up sign --- */
+const vid=document.getElementById('vid'); if(vid.getAttribute('src')) document.getElementById('fb').remove(); else vid.remove();
+document.getElementById('sign').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+update();
+</script>
+</body>
+</html>
