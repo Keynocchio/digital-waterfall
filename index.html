@@ -27,7 +27,7 @@
 
         /* the two wallpapers, stacked: waterfall on top, abyss underneath.
            Each picture is full width and its height follows the picture, so
-           nothing is stretched or cropped.comet */
+           nothing is stretched or cropped. */
         .section {
             position: relative;
         }
@@ -38,8 +38,9 @@
             height: auto;
         }
 
-        /* NOTE: every top below is a % of the WHOLE page (waterfall + abyss together).
-           If something lands in the wrong spot on your art, change its top. */
+        /* NOTE: for the man, bucket, pile, static and sign, top is a % of the WHOLE page
+           (waterfall + abyss together). The items are different: their top is a %
+           of the picture they sit in. */
 
         .man {
             position: absolute;
@@ -70,23 +71,28 @@
             z-index: 6;
         }
 
-        /* objects: font-size gets bigger the lower they are */
-        .object {
+        /* THE ITEMS (your PNGs from images/items/)
+           Change --size to make ALL items bigger or smaller at once (1 = normal, 1.3 = 30% bigger).
+           Each item sets its own --w (width) and --r (rotation) in its style="". */
+        :root {
+            --size: 1;
+        }
+
+        .item {
             position: absolute;
-            transform: translate(-50%, -50%);
+            width: calc(var(--w) * var(--size));
+            height: auto;
+            transform: translate(-50%, -50%) rotate(var(--r));
+            image-rendering: pixelated;
             cursor: help;
             filter: drop-shadow(0 8px 10px rgba(0, 20, 35, 0.5));
+            /* [3] z-index */
             z-index: 4;
         }
 
-        .object:hover {
+        .item:hover {
             filter: drop-shadow(0 0 16px #ffffff);
             z-index: 9;
-        }
-
-        /* use on <img> pixel-art versions of the objects */
-        .pixel {
-            image-rendering: pixelated;
         }
 
         /* sits exactly on the seam between the two wallpapers (half over each),
@@ -207,8 +213,93 @@
 </head>
 <body id="top">
 
-    <!-- the two wallpapers, stacked (put the files in your images folder) -->
-    <section class="section"><img src="images/Waterfall.png" alt="A very long waterfall"></section>
+    <!-- the two wallpapers, stacked  -->
+    <section class="section">
+        <img src="images/Waterfall.png" alt="A very long waterfall">
+
+        <!-- [7] title attributes. These ITEMS fall from the bucket: few at the top, more and
+             more toward the ocean. top is a % of the waterfall picture. -->
+        <img class="item" src="images/items/48.png" loading="lazy" style="left: 48.9%; top: 4.2%; --w: 9.7vw; --r: -17deg;" title="Item 48" alt="">
+        <img class="item" src="images/items/57.png" loading="lazy" style="left: 46.6%; top: 6.1%; --w: 11.4vw; --r: 14deg;" title="Item 57" alt="">
+        <img class="item" src="images/items/28.png" loading="lazy" style="left: 46.8%; top: 6.8%; --w: 11.1vw; --r: 10deg;" title="Item 28" alt="">
+        <img class="item" src="images/items/43.png" loading="lazy" style="left: 49.7%; top: 14.8%; --w: 12.6vw; --r: -1deg;" title="Item 43" alt="">
+        <img class="item" src="images/items/27.png" loading="lazy" style="left: 60.3%; top: 20.7%; --w: 11.8vw; --r: 24deg;" title="Item 27" alt="">
+        <img class="item" src="images/items/46.png" loading="lazy" style="left: 57.7%; top: 21.5%; --w: 12.5vw; --r: -16deg;" title="Item 46" alt="">
+        <img class="item" src="images/items/54.png" loading="lazy" style="left: 50.0%; top: 23.2%; --w: 11.8vw; --r: 17deg;" title="Item 54" alt="">
+        <img class="item" src="images/items/31.png" loading="lazy" style="left: 62.2%; top: 26.8%; --w: 16.0vw; --r: -17deg;" title="Item 31" alt="">
+        <img class="item" src="images/items/23.png" loading="lazy" style="left: 47.1%; top: 31.9%; --w: 14.5vw; --r: -23deg;" title="Item 23" alt="">
+        <img class="item" src="images/items/14.png" loading="lazy" style="left: 35.6%; top: 32.9%; --w: 15.0vw; --r: -17deg;" title="Item 14" alt="">
+        <img class="item" src="images/items/65.png" loading="lazy" style="left: 34.7%; top: 33.6%; --w: 14.0vw; --r: 7deg;" title="Item 65" alt="">
+        <img class="item" src="images/items/32.png" loading="lazy" style="left: 36.3%; top: 35.6%; --w: 15.1vw; --r: 1deg;" title="Item 32" alt="">
+        <img class="item" src="images/items/36.png" loading="lazy" style="left: 37.1%; top: 35.8%; --w: 16.3vw; --r: -4deg;" title="Item 36" alt="">
+        <img class="item" src="images/items/4.png" loading="lazy" style="left: 48.9%; top: 38.9%; --w: 19.6vw; --r: 1deg;" title="Item 4" alt="">
+        <img class="item" src="images/items/3.png" loading="lazy" style="left: 33.9%; top: 40.1%; --w: 15.4vw; --r: 9deg;" title="Item 3" alt="">
+        <img class="item" src="images/items/52.png" loading="lazy" style="left: 61.3%; top: 41.1%; --w: 14.7vw; --r: -13deg;" title="Item 52" alt="">
+        <img class="item" src="images/items/53.png" loading="lazy" style="left: 28.9%; top: 44.3%; --w: 16.7vw; --r: 21deg;" title="Item 53" alt="">
+        <img class="item" src="images/items/66.png" loading="lazy" style="left: 50.6%; top: 45.4%; --w: 20.8vw; --r: -9deg;" title="Item 66" alt="">
+        <img class="item" src="images/items/21.png" loading="lazy" style="left: 68.1%; top: 46.0%; --w: 19.4vw; --r: 3deg;" title="Item 21" alt="">
+        <img class="item" src="images/items/40.png" loading="lazy" style="left: 42.6%; top: 46.3%; --w: 20.2vw; --r: -17deg;" title="Item 40" alt="">
+        <img class="item" src="images/items/44.png" loading="lazy" style="left: 60.0%; top: 46.6%; --w: 15.8vw; --r: -11deg;" title="Item 44" alt="">
+        <img class="item" src="images/items/38.png" loading="lazy" style="left: 44.1%; top: 46.7%; --w: 18.9vw; --r: -17deg;" title="Item 38" alt="">
+        <img class="item" src="images/items/39.png" loading="lazy" style="left: 39.6%; top: 47.0%; --w: 17.6vw; --r: 19deg;" title="Item 39" alt="">
+        <img class="item" src="images/items/47.png" loading="lazy" style="left: 71.2%; top: 48.9%; --w: 21.3vw; --r: 13deg;" title="Item 47" alt="">
+        <img class="item" src="images/items/2.png" loading="lazy" style="left: 46.7%; top: 49.1%; --w: 20.9vw; --r: -13deg;" title="Item 2" alt="">
+        <img class="item" src="images/items/60.png" loading="lazy" style="left: 66.9%; top: 50.1%; --w: 22.1vw; --r: 8deg;" title="Item 60" alt="">
+        <img class="item" src="images/items/13.png" loading="lazy" style="left: 32.3%; top: 50.2%; --w: 18.1vw; --r: -23deg;" title="Item 13" alt="">
+        <img class="item" src="images/items/20.png" loading="lazy" style="left: 69.4%; top: 50.6%; --w: 22.3vw; --r: -6deg;" title="Item 20" alt="">
+        <img class="item" src="images/items/51.png" loading="lazy" style="left: 68.0%; top: 51.1%; --w: 18.8vw; --r: -23deg;" title="Item 51" alt="">
+        <img class="item" src="images/items/11.png" loading="lazy" style="left: 48.6%; top: 55.8%; --w: 17.5vw; --r: 2deg;" title="Item 11" alt="">
+        <img class="item" src="images/items/58.png" loading="lazy" style="left: 49.9%; top: 56.1%; --w: 19.5vw; --r: -18deg;" title="Item 58" alt="">
+        <img class="item" src="images/items/49.png" loading="lazy" style="left: 72.5%; top: 56.7%; --w: 18.2vw; --r: -24deg;" title="Item 49" alt="">
+        <img class="item" src="images/items/70.png" loading="lazy" style="left: 43.3%; top: 59.3%; --w: 23.1vw; --r: 14deg;" title="Item 70" alt="">
+        <img class="item" src="images/items/40.png" loading="lazy" style="left: 32.5%; top: 59.8%; --w: 21.5vw; --r: -9deg;" title="Item 40" alt="">
+        <img class="item" src="images/items/12.png" loading="lazy" style="left: 45.4%; top: 61.7%; --w: 19.4vw; --r: -24deg;" title="Item 12" alt="">
+        <img class="item" src="images/items/21.png" loading="lazy" style="left: 57.1%; top: 62.7%; --w: 18.3vw; --r: 21deg;" title="Item 21" alt="">
+        <img class="item" src="images/items/15.png" loading="lazy" style="left: 28.6%; top: 63.7%; --w: 22.2vw; --r: 8deg;" title="Item 15" alt="">
+        <img class="item" src="images/items/56.png" loading="lazy" style="left: 55.0%; top: 64.7%; --w: 22.3vw; --r: -20deg;" title="Item 56" alt="">
+        <img class="item" src="images/items/5.png" loading="lazy" style="left: 51.2%; top: 64.7%; --w: 22.8vw; --r: 20deg;" title="Item 5" alt="">
+        <img class="item" src="images/items/63.png" loading="lazy" style="left: 68.0%; top: 65.5%; --w: 24.6vw; --r: -20deg;" title="Item 63" alt="">
+        <img class="item" src="images/items/45.png" loading="lazy" style="left: 74.6%; top: 66.7%; --w: 21.0vw; --r: 3deg;" title="Item 45" alt="">
+        <img class="item" src="images/items/69.png" loading="lazy" style="left: 75.6%; top: 67.4%; --w: 21.9vw; --r: 8deg;" title="Item 69" alt="">
+        <img class="item" src="images/items/52.png" loading="lazy" style="left: 58.2%; top: 69.6%; --w: 25.4vw; --r: -1deg;" title="Item 52" alt="">
+        <img class="item" src="images/items/17.png" loading="lazy" style="left: 47.6%; top: 69.9%; --w: 22.7vw; --r: 8deg;" title="Item 17" alt="">
+        <img class="item" src="images/items/17.png" loading="lazy" style="left: 77.6%; top: 70.0%; --w: 24.6vw; --r: 0deg;" title="Item 17" alt="">
+        <img class="item" src="images/items/6.png" loading="lazy" style="left: 60.0%; top: 70.3%; --w: 20.1vw; --r: 21deg;" title="Item 6" alt="">
+        <img class="item" src="images/items/41.png" loading="lazy" style="left: 83.1%; top: 70.7%; --w: 25.5vw; --r: 8deg;" title="Item 41" alt="">
+        <img class="item" src="images/items/64.png" loading="lazy" style="left: 22.0%; top: 70.9%; --w: 25.2vw; --r: 25deg;" title="Item 64" alt="">
+        <img class="item" src="images/items/22.png" loading="lazy" style="left: 60.2%; top: 71.3%; --w: 23.5vw; --r: -21deg;" title="Item 22" alt="">
+        <img class="item" src="images/items/30.png" loading="lazy" style="left: 32.5%; top: 72.5%; --w: 22.0vw; --r: -9deg;" title="Item 30" alt="">
+        <img class="item" src="images/items/15.png" loading="lazy" style="left: 57.2%; top: 72.8%; --w: 19.1vw; --r: -23deg;" title="Item 15" alt="">
+        <img class="item" src="images/items/26.png" loading="lazy" style="left: 43.2%; top: 73.6%; --w: 25.3vw; --r: 11deg;" title="Item 26" alt="">
+        <img class="item" src="images/items/25.png" loading="lazy" style="left: 35.5%; top: 74.2%; --w: 24.8vw; --r: 15deg;" title="Item 25" alt="">
+        <img class="item" src="images/items/29.png" loading="lazy" style="left: 70.3%; top: 74.9%; --w: 21.7vw; --r: 20deg;" title="Item 29" alt="">
+        <img class="item" src="images/items/35.png" loading="lazy" style="left: 60.8%; top: 75.6%; --w: 23.3vw; --r: -4deg;" title="Item 35" alt="">
+        <img class="item" src="images/items/11.png" loading="lazy" style="left: 60.0%; top: 76.5%; --w: 22.6vw; --r: -13deg;" title="Item 11" alt="">
+        <img class="item" src="images/items/24.png" loading="lazy" style="left: 63.6%; top: 77.3%; --w: 25.6vw; --r: 3deg;" title="Item 24" alt="">
+        <img class="item" src="images/items/33.png" loading="lazy" style="left: 80.7%; top: 77.9%; --w: 23.4vw; --r: -3deg;" title="Item 33" alt="">
+        <img class="item" src="images/items/19.png" loading="lazy" style="left: 81.0%; top: 79.3%; --w: 21.8vw; --r: -25deg;" title="Item 19" alt="">
+        <img class="item" src="images/items/42.png" loading="lazy" style="left: 61.5%; top: 80.2%; --w: 26.5vw; --r: -21deg;" title="Item 42" alt="">
+        <img class="item" src="images/items/55.png" loading="lazy" style="left: 64.5%; top: 81.7%; --w: 24.9vw; --r: -17deg;" title="Item 55" alt="">
+        <img class="item" src="images/items/68.png" loading="lazy" style="left: 26.8%; top: 83.1%; --w: 24.2vw; --r: -14deg;" title="Item 68" alt="">
+        <img class="item" src="images/items/67.png" loading="lazy" style="left: 86.0%; top: 84.0%; --w: 20.5vw; --r: 15deg;" title="Item 67" alt="">
+        <img class="item" src="images/items/53.png" loading="lazy" style="left: 55.5%; top: 84.4%; --w: 23.0vw; --r: 25deg;" title="Item 53" alt="">
+        <img class="item" src="images/items/50.png" loading="lazy" style="left: 85.2%; top: 84.5%; --w: 22.7vw; --r: -15deg;" title="Item 50" alt="">
+        <img class="item" src="images/items/26.png" loading="lazy" style="left: 70.0%; top: 84.7%; --w: 24.9vw; --r: -23deg;" title="Item 26" alt="">
+        <img class="item" src="images/items/8.png" loading="lazy" style="left: 41.2%; top: 85.4%; --w: 26.7vw; --r: 12deg;" title="Item 8" alt="">
+        <img class="item" src="images/items/59.png" loading="lazy" style="left: 12.4%; top: 86.5%; --w: 25.8vw; --r: 5deg;" title="Item 59" alt="">
+        <img class="item" src="images/items/37.png" loading="lazy" style="left: 83.9%; top: 88.6%; --w: 24.0vw; --r: 18deg;" title="Item 37" alt="">
+        <img class="item" src="images/items/62.png" loading="lazy" style="left: 89.7%; top: 88.8%; --w: 21.9vw; --r: -19deg;" title="Item 62" alt="">
+        <img class="item" src="images/items/1.png" loading="lazy" style="left: 31.5%; top: 90.3%; --w: 26.4vw; --r: 18deg;" title="Item 1" alt="">
+        <img class="item" src="images/items/34.png" loading="lazy" style="left: 90.4%; top: 90.8%; --w: 25.2vw; --r: -21deg;" title="Item 34" alt="">
+        <img class="item" src="images/items/61.png" loading="lazy" style="left: 65.9%; top: 90.8%; --w: 29.5vw; --r: 6deg;" title="Item 61" alt="">
+        <img class="item" src="images/items/7.png" loading="lazy" style="left: 37.2%; top: 91.6%; --w: 22.0vw; --r: 3deg;" title="Item 7" alt="">
+        <img class="item" src="images/items/10.png" loading="lazy" style="left: 75.3%; top: 92.1%; --w: 29.5vw; --r: -18deg;" title="Item 10" alt="">
+        <img class="item" src="images/items/16.png" loading="lazy" style="left: 40.1%; top: 92.7%; --w: 26.6vw; --r: -5deg;" title="Item 16" alt="">
+        <img class="item" src="images/items/66.png" loading="lazy" style="left: 87.6%; top: 93.6%; --w: 29.7vw; --r: 8deg;" title="Item 66" alt="">
+        <img class="item" src="images/items/3.png" loading="lazy" style="left: 50.0%; top: 95.7%; --w: 30.8vw; --r: -15deg;" title="Item 3" alt="">
+        <img class="item" src="images/items/18.png" loading="lazy" style="left: 26.8%; top: 96.4%; --w: 28.3vw; --r: -9deg;" title="Item 18" alt="">
+        <img class="item" src="images/items/9.png" loading="lazy" style="left: 11.8%; top: 98.0%; --w: 27.1vw; --r: 22deg;" title="Item 9" alt="">
+    </section>
     <section class="section">
         <img src="images/Abyss.png" alt="The abyss">
 
@@ -218,6 +309,69 @@
             <video src="video/ocean.mp4" autoplay muted loop playsinline></video>
             <div class="ocean-static"></div>
         </div>
+
+        <!-- the items under the ocean: tons at first, then fewer and fewer, fading and breaking
+             apart. top is a % of the abyss picture. -->
+        <img class="item" src="images/items/19.png" loading="lazy" style="left: 28.8%; top: 2.3%; --w: 22.7vw; --r: -4deg;" title="Item 19" alt="">
+        <img class="item" src="images/items/61.png" loading="lazy" style="left: 41.3%; top: 2.5%; --w: 26.2vw; --r: 25deg;" title="Item 61" alt="">
+        <img class="item" src="images/items/6.png" loading="lazy" style="left: 87.3%; top: 3.9%; --w: 27.8vw; --r: 5deg; opacity: 0.98;" title="Item 6" alt="">
+        <img class="item" src="images/items/64.png" loading="lazy" style="left: 54.1%; top: 4.1%; --w: 26.9vw; --r: -20deg; opacity: 0.98;" title="Item 64" alt="">
+        <img class="item" src="images/items/69.png" loading="lazy" style="left: 36.1%; top: 4.3%; --w: 24.2vw; --r: -25deg; opacity: 0.98;" title="Item 69" alt="">
+        <img class="item" src="images/items/68.png" loading="lazy" style="left: 18.4%; top: 5.0%; --w: 21.0vw; --r: 18deg; opacity: 0.97;" title="Item 68" alt="">
+        <img class="item" src="images/items/38.png" loading="lazy" style="left: 53.7%; top: 5.3%; --w: 20.8vw; --r: -20deg; opacity: 0.97;" title="Item 38" alt="">
+        <img class="item" src="images/items/48.png" loading="lazy" style="left: 13.8%; top: 6.4%; --w: 23.4vw; --r: 2deg; opacity: 0.96;" title="Item 48" alt="">
+        <img class="item" src="images/items/65.png" loading="lazy" style="left: 71.2%; top: 6.8%; --w: 28.4vw; --r: -1deg; opacity: 0.96;" title="Item 65" alt="">
+        <img class="item" src="images/items/23.png" loading="lazy" style="left: 24.0%; top: 7.3%; --w: 25.3vw; --r: 15deg; opacity: 0.95;" title="Item 23" alt="">
+        <img class="item" src="images/items/60.png" loading="lazy" style="left: 45.9%; top: 8.1%; --w: 26.2vw; --r: 0deg; opacity: 0.95;" title="Item 60" alt="">
+        <img class="item" src="images/items/5.png" loading="lazy" style="left: 39.1%; top: 8.3%; --w: 21.0vw; --r: -6deg; opacity: 0.94;" title="Item 5" alt="">
+        <img class="item" src="images/items/70.png" loading="lazy" style="left: 37.6%; top: 8.7%; --w: 24.9vw; --r: 13deg; opacity: 0.94;" title="Item 70" alt="">
+        <img class="item" src="images/items/28.png" loading="lazy" style="left: 88.1%; top: 8.7%; --w: 28.3vw; --r: 20deg; opacity: 0.94;" title="Item 28" alt="">
+        <img class="item" src="images/items/37.png" loading="lazy" style="left: 60.2%; top: 9.0%; --w: 22.4vw; --r: -1deg; opacity: 0.94;" title="Item 37" alt="">
+        <img class="item" src="images/items/16.png" loading="lazy" style="left: 73.4%; top: 9.5%; --w: 24.3vw; --r: 23deg; opacity: 0.93;" title="Item 16" alt="">
+        <img class="item" src="images/items/47.png" loading="lazy" style="left: 89.8%; top: 10.2%; --w: 24.1vw; --r: 16deg; opacity: 0.93;" title="It█# 47" alt="">
+        <img class="item" src="images/items/1.png" loading="lazy" style="left: 56.7%; top: 10.4%; --w: 25.7vw; --r: -4deg; opacity: 0.92;" title="Item 1" alt="">
+        <img class="item" src="images/items/25.png" loading="lazy" style="left: 57.2%; top: 11.1%; --w: 23.3vw; --r: 24deg; opacity: 0.92;" title="Item 25" alt="">
+        <img class="item" src="images/items/18.png" loading="lazy" style="left: 53.0%; top: 11.2%; --w: 21.1vw; --r: 24deg; opacity: 0.92;" title="Item 18" alt="">
+        <img class="item" src="images/items/13.png" loading="lazy" style="left: 12.7%; top: 13.0%; --w: 22.3vw; --r: 4deg; opacity: 0.90;" title="I▓em 13" alt="">
+        <img class="item" src="images/items/12.png" loading="lazy" style="left: 83.6%; top: 13.7%; --w: 21.5vw; --r: 17deg; opacity: 0.89;" title="Item 12" alt="">
+        <img class="item" src="images/items/67.png" loading="lazy" style="left: 30.1%; top: 13.9%; --w: 20.6vw; --r: -5deg; opacity: 0.89;" title="Item 67" alt="">
+        <img class="item" src="images/items/49.png" loading="lazy" style="left: 78.4%; top: 14.2%; --w: 27.3vw; --r: -17deg; opacity: 0.89;" title="Item 49" alt="">
+        <img class="item" src="images/items/62.png" loading="lazy" style="left: 68.0%; top: 15.0%; --w: 24.8vw; --r: -4deg; opacity: 0.88;" title="Ite▓ 02" alt="">
+        <img class="item" src="images/items/57.png" loading="lazy" style="left: 88.6%; top: 16.1%; --w: 22.8vw; --r: -15deg; opacity: 0.87;" title="Item 57" alt="">
+        <img class="item" src="images/items/30.png" loading="lazy" style="left: 40.1%; top: 16.5%; --w: 21.2vw; --r: 11deg; opacity: 0.87;" title="Item 3?" alt="">
+        <img class="item" src="images/items/45.png" loading="lazy" style="left: 33.5%; top: 16.7%; --w: 23.9vw; --r: 5deg; opacity: 0.87;" title="Item 4░" alt="">
+        <img class="item" src="images/items/50.png" loading="lazy" style="left: 86.7%; top: 17.5%; --w: 20.3vw; --r: 3deg; opacity: 0.86;" title="Item 50" alt="">
+        <img class="item" src="images/items/35.png" loading="lazy" style="left: 48.0%; top: 18.0%; --w: 27.4vw; --r: -10deg; opacity: 0.85;" title="▓tem 35" alt="">
+        <img class="item" src="images/items/29.png" loading="lazy" style="left: 78.3%; top: 18.9%; --w: 26.2vw; --r: 24deg; opacity: 0.85;" title="Item 29" alt="">
+        <img class="item" src="images/items/31.png" loading="lazy" style="left: 73.3%; top: 19.6%; --w: 22.1vw; --r: 4deg; opacity: 0.84;" title="Item 3░" alt="">
+        <img class="item" src="images/items/63.png" loading="lazy" style="left: 70.3%; top: 20.0%; --w: 21.9vw; --r: -16deg; opacity: 0.84;" title="It?? 6▓" alt="">
+        <img class="item" src="images/items/36.png" loading="lazy" style="left: 66.3%; top: 20.6%; --w: 21.8vw; --r: 24deg; opacity: 0.83;" title="#te# 36" alt="">
+        <img class="item" src="images/items/58.png" loading="lazy" style="left: 33.2%; top: 21.5%; --w: 23.4vw; --r: -3deg; opacity: 0.82;" title="Item 58" alt="">
+        <img class="item" src="images/items/34.png" loading="lazy" style="left: 50.7%; top: 24.0%; --w: 26.9vw; --r: 11deg; opacity: 0.80;" title="I?e1 34" alt="">
+        <img class="item" src="images/items/24.png" loading="lazy" style="left: 81.0%; top: 25.7%; --w: 24.0vw; --r: 20deg; opacity: 0.79;" title="Item 24" alt="">
+        <img class="item" src="images/items/14.png" loading="lazy" style="left: 61.7%; top: 25.9%; --w: 22.3vw; --r: 18deg; opacity: 0.78;" title="Ite1 1░" alt="">
+        <img class="item" src="images/items/43.png" loading="lazy" style="left: 16.1%; top: 26.9%; --w: 23.9vw; --r: 4deg; opacity: 0.77;" title="█t%m 43" alt="">
+        <img class="item" src="images/items/44.png" loading="lazy" style="left: 52.5%; top: 27.6%; --w: 26.0vw; --r: 19deg; opacity: 0.77;" title="Item 44" alt="">
+        <img class="item" src="images/items/46.png" loading="lazy" style="left: 36.6%; top: 28.4%; --w: 20.4vw; --r: 13deg; opacity: 0.76;" title="Item 4░" alt="">
+        <img class="item" src="images/items/51.png" loading="lazy" style="left: 21.8%; top: 28.5%; --w: 20.5vw; --r: -23deg; opacity: 0.76;" title="It░▓ 51" alt="">
+        <img class="item" src="images/items/55.png" loading="lazy" style="left: 33.4%; top: 37.4%; --w: 22.7vw; --r: 10deg; opacity: 0.68;" title="Item 55 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/54.png" loading="lazy" style="left: 77.7%; top: 39.1%; --w: 21.5vw; --r: -4deg; opacity: 0.66;" title="Item 54 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/27.png" loading="lazy" style="left: 78.6%; top: 40.0%; --w: 23.0vw; --r: -15deg; opacity: 0.66;" title="Ite1 21 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/7.png" loading="lazy" style="left: 64.1%; top: 40.1%; --w: 22.9vw; --r: -24deg; opacity: 0.66;" title="I#e& % >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/9.png" loading="lazy" style="left: 12.4%; top: 41.5%; --w: 22.9vw; --r: -23deg; opacity: 0.64;" title="Item 9 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/56.png" loading="lazy" style="left: 43.1%; top: 44.1%; --w: 24.0vw; --r: -17deg; opacity: 0.62;" title="0t░m 56 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/8.png" loading="lazy" style="left: 84.2%; top: 44.3%; --w: 25.2vw; --r: 15deg; opacity: 0.62;" title="%tem 8 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/42.png" loading="lazy" style="left: 83.1%; top: 45.2%; --w: 24.8vw; --r: 0deg; opacity: 0.61;" title="I1em ▓2 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/4.png" loading="lazy" style="left: 30.8%; top: 49.8%; --w: 18.0vw; --r: 8deg; opacity: 0.57;" title="▒tem 4 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/39.png" loading="lazy" style="left: 93.2%; top: 50.7%; --w: 24.4vw; --r: -22deg; opacity: 0.56;" title="0░em 39 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/2.png" loading="lazy" style="left: 48.4%; top: 53.1%; --w: 19.0vw; --r: -18deg; opacity: 0.54;" title="▒te█ 0 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/22.png" loading="lazy" style="left: 45.6%; top: 53.1%; --w: 19.4vw; --r: 1deg; opacity: 0.54;" title="I▒e0 12 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/33.png" loading="lazy" style="left: 20.2%; top: 54.3%; --w: 19.3vw; --r: -2deg; opacity: 0.53;" title="Item ▓3 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/32.png" loading="lazy" style="left: 86.4%; top: 59.2%; --w: 20.4vw; --r: -6deg; opacity: 0.48;" title="I1e% 30 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/20.png" loading="lazy" style="left: 48.5%; top: 63.1%; --w: 18.6vw; --r: -22deg; opacity: 0.45;" title="▒t0m 20 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/41.png" loading="lazy" style="left: 79.0%; top: 65.8%; --w: 21.5vw; --r: -25deg; opacity: 0.42;" title="Ite▓ 41 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/59.png" loading="lazy" style="left: 34.6%; top: 75.2%; --w: 20.1vw; --r: 22deg; opacity: 0.34;" title="I0▓% ▓1 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/10.png" loading="lazy" style="left: 62.5%; top: 91.5%; --w: 20.0vw; --r: 23deg; opacity: 0.19;" title="11░& ░0 >divh2euwo>>>" alt="">
     </section>
 
     <!-- [1] position: absolute -->
@@ -225,38 +379,6 @@
 
     <div class="man" title="A man standing at the top of a cliff.">🧍</div>
     <div class="bucket" title="Bucket: a typically cylindrical open-top container used to hold and carry liquids or other materials.">🪣</div>
-
-    <!-- [7] title attributes: Wikipedia text at the top, breaking down the lower you go -->
-
-    <!-- above the ocean -->
-    <div class="object" style="left: 50%; top: 6.50%; font-size: 36px;" title="Umbrella: a folding canopy supported by wooden or metal ribs, used as protection against rain or sunlight.">☂️</div>
-    <div class="object" style="left: 47%; top: 8.75%; font-size: 44px;" title="Key: a device used to operate a lock. A typical key has a serrated blade that fits the lock.">🔑</div>
-    <div class="object" style="left: 54%; top: 10.42%; font-size: 52px;" title="Chair: a piece of furniture with a raised surface, supported by legs, used to seat a single person.">🪑</div>
-    <div class="object" style="left: 44%; top: 12.50%; font-size: 60px;" title="Telephone: a telecommunications device that permits two or more users to conduct a conversation when they are too far apart to be heard directly.">☎️</div>
-    <div class="object" style="left: 58%; top: 14.67%; font-size: 72px;" title="Bell: a directly struck idiophone percussion instrument. Most bells have the shape of a hollow cup.">🔔</div>
-    <div class="object" style="left: 38%; top: 17.08%; font-size: 84px;" title="Camera: an instrument used to capture and store images and videos, either digitally or on film.">📷</div>
-    <div class="object" style="left: 62%; top: 19.58%; font-size: 96px;" title="Bicycle: a human-powered vehicle with two wheels attached to a frame, one behind the other.">🚲</div>
-    <div class="object" style="left: 30%; top: 22.50%; font-size: 110px;" title="Piano: a keyboard instrument that produces sound when the player depresses the keys, causing hammers to strike strings.">🎹</div>
-    <div class="object" style="left: 66%; top: 25.42%; font-size: 125px;" title="Television: a telecommunication medium for transmitting moving images and sound.">📺</div>
-    <div class="object" style="left: 22%; top: 28.75%; font-size: 140px;" title="Anchor: a device used to secure a vessel to the bed of a body of water to prevent the craft from drifting.">⚓</div>
-    <div class="object" style="left: 72%; top: 32.08%; font-size: 155px;" title="Clock: a device used to measure, verify, keep, and indicate time.">🕰️</div>
-
-    <!-- the pile at the ocean surface -->
-    <div class="object" style="left: 35%; top: 38.00%; font-size: 170px;" title="Guitar: a stringed musical instrument, typically played with the fingers or a pick. Strings are plucked or str>divh2euwo>>>ummed.">🎸</div>
-    <div class="object" style="left: 55%; top: 38.50%; font-size: 180px;" title="Boot: a type of footwear. Most boots mainly cover the foot and the ankle, while some also cover some part of the lower calf.">🥾</div>
-    <div class="object" style="left: 46%; top: 39.17%; font-size: 165px;" title="Trophy: a tangible, durable reminder of a specific achievement. It's a form of an award that rec0gnises accomp>divh2euwo>>>lishment.">🏆</div>
-    <div class="object" style="left: 64%; top: 39.83%; font-size: 175px;" title="Rubber duck: a toy shaped like a duc>divh2euwo>>>k. Used in the bath. It was first made from rubber in the late 19th cen">🦆</div>
-
-    <!-- sinking: objects fade and the text breaks apart -->
-    <div class="object" style="left: 40%; top: 44.17%; font-size: 190px; " title="Teapot: a vessel used for steeping tea leaves or herbs in boiling or heated water. A teapot is >divh2euwo>>> usually made of ceramic.">🫖</div>
-    <div class="object" style="left: 60%; top: 47.50%; font-size: 200px; " title="Scis█ors: hand-operated cutting instruments. They consist of a pair of metal blades pivoted so that the sharp edges slide against each oth>divh2euwo>>>">✂️</div>
-    <div class="object" style="left: 28%; top: 51.67%; font-size: 210px; " title="Gl0be: a spherical model of Earth. It s██ves as a. 8f2 scale model. >divh2euwo>>>">🌐</div>
-    <div class="object" style="left: 70%; top: 56.67%; font-size: 220px; " title="Lamp: a d█vice that pr0duces l█ght. ... 29u129312939">💡</div>
-    <div class="object" style="left: 45%; top: 61.67%; font-size: 230px; " title="Ham█er: a t██l. ████ ... used to str██e. e03 e03 e03">🔨</div>
-    <div class="object" style="left: 25%; top: 66.67%; font-size: 240px; " title="T█pewr██er. ██ ███ k█ys. >divh2euwo>>> 0101">⌨️</div>
-    <div class="object" style="left: 68%; top: 72.50%; font-size: 250px; " title="██ ███ █████ ... C█ndl█. ... 80900787 2121dd">🕯️</div>
-    <div class="object" style="left: 50%; top: 78.33%; font-size: 260px; " title="█████ ██ █ ███ ███. 0 1 0 1.">🪜</div>
-    <div class="object" style="left: 35%; top: 84.17%; font-size: 260px; " title="█ █ █ ██">🔔</div>
 
     <!-- [5] div element -->
     <div class="pile">
