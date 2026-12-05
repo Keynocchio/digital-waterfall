@@ -377,7 +377,7 @@
         }
     </style>
 </head>
-<body id="top">
+<body id="top" onclick="if(!this.dataset.s){this.dataset.s=1;document.querySelector('.waterfall-sound').play()}">
 
     <audio class="waterfall-sound" src="audio/waterfall.wav" autoplay loop controls></audio>
 
