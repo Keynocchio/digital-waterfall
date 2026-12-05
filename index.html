@@ -42,58 +42,209 @@
            (waterfall + abyss together). The items are different: their top is a %
            of the picture they sit in. */
 
-        .man {
-            position: absolute;
-            left: 36%;
-            top: 2.75%;
-            font-size: 130px;
-            z-index: 5;
-        }
-
-        .bucket {
-            position: absolute;
-            left: 41%;
-            top: 2.92%;
-            font-size: 90px;
-            transform: rotate(-35deg);
-            z-index: 5;
-        }
-
         .intro {
-            position: absolute;
-            left: 40%;
-            top: 1.25%;
-            width: 20%;
-            text-align: center;
-            font-size: 20px;
-            letter-spacing: 3px;
-            text-shadow: 0 2px 10px #000000;
-            z-index: 6;
-        }
+    position: absolute;
+    left: 30%;
+    top: 1.25%;
+    width: 20%;
+    text-align: center;
+    font-size: clamp(7px, 1.3vw, 20px);
+    letter-spacing: clamp(0.5px, 0.2vw, 3px);
+    text-shadow: 0 2px 10px #000000;
+    z-index: 6;
+}
+
+.next {
+    position: absolute;
+    left: 35%;
+    top: 1.5%;
+    width: 20%;
+    text-align: center;
+    font-size: clamp(7px, 1.3vw, 20px);
+    letter-spacing: clamp(0.5px, 0.2vw, 3px);
+    text-shadow: 0 2px 10px #000000;
+    z-index: 6;
+}
+
+.next2 {
+    position: absolute;
+    left: 40%;
+    top: 1.75%;
+    width: 20%;
+    text-align: center;
+    font-size: clamp(7px, 1.3vw, 20px);
+    letter-spacing: clamp(0.5px, 0.2vw, 3px);
+    text-shadow: 0 2px 10px #000000;
+    z-index: 6;
+}
 
         /* THE ITEMS (your PNGs from images/items/)
            Change --size to make ALL items bigger or smaller at once (1 = normal, 1.3 = 30% bigger).
            Each item sets its own --w (width) and --r (rotation) in its style="". */
         :root {
-            --size: 1;
+            --size: 0.1;
         }
 
         .item {
             position: absolute;
-            width: calc(var(--w) * var(--size));
-            height: auto;
+            width: calc(var(--w, 20vw) * 0.5) !important;
+            height: auto !important;
             transform: translate(-50%, -50%) rotate(var(--r));
             image-rendering: pixelated;
             cursor: help;
             filter: drop-shadow(0 8px 10px rgba(0, 20, 35, 0.5));
-            /* [3] z-index */
             z-index: 4;
-        }
+}
 
         .item:hover {
-            filter: drop-shadow(0 0 16px #ffffff);
-            z-index: 9;
-        }
+    filter: drop-shadow(0 0 16px #000000);
+    z-index: 9;
+}
+
+/* ABYSS GLITCH EFFECT */
+.section:nth-of-type(2) .item {
+    image-rendering: pixelated;
+
+    /* Different items will use different animation speeds */
+    animation-name: abyssGlitch;
+    animation-duration: 1.2s;
+    animation-timing-function: steps(2, end);
+    animation-iteration-count: infinite;
+
+    filter:
+        invert(0)
+        drop-shadow(4px 0 cyan)
+        drop-shadow(-4px 0 magenta);
+}
+
+/* RANDOM GLITCH MOVEMENT */
+@keyframes abyssGlitch {
+    0% {
+        transform: translate(-50%, -50%) rotate(var(--r));
+    }
+
+    10% {
+        transform: translate(-54%, -46%) rotate(calc(var(--r) + 2deg));
+    }
+
+    20% {
+        transform: translate(-45%, -57%) rotate(calc(var(--r) - 3deg));
+    }
+
+    30% {
+        transform: translate(-59%, -49%) rotate(calc(var(--r) + 4deg));
+    }
+
+    40% {
+        transform: translate(-43%, -43%) rotate(calc(var(--r) - 2deg));
+    }
+
+    50% {
+        transform: translate(-56%, -60%) rotate(calc(var(--r) + 5deg));
+    }
+
+    60% {
+        transform: translate(-47%, -52%) rotate(calc(var(--r) - 4deg));
+    }
+
+    70% {
+        transform: translate(-62%, -44%) rotate(calc(var(--r) + 3deg));
+    }
+
+    80% {
+        transform: translate(-42%, -58%) rotate(calc(var(--r) - 5deg));
+    }
+
+    90% {
+        transform: translate(-55%, -47%) rotate(calc(var(--r) + 2deg));
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(var(--r));
+    }
+}
+
+/* DIFFERENT STARTING POINTS */
+.section:nth-of-type(2) .item:nth-child(3n) {
+    animation-delay: -0.7s;
+}
+
+.section:nth-of-type(2) .item:nth-child(4n) {
+    animation-delay: -1.8s;
+}
+
+.section:nth-of-type(5n) {
+    animation-delay: -0.3s;
+}
+
+.section:nth-of-type(2) .item:nth-child(7n) {
+    animation-delay: -2.4s;
+}
+
+.section:nth-of-type(2) .item:nth-child(11n) {
+    animation-delay: -1.1s;
+}
+
+.section:nth-of-type(2) .item:nth-child(13n) {
+    animation-delay: -3.2s;
+}
+
+/* DIFFERENT SPEEDS */
+.section:nth-of-type(2) .item:nth-child(3n) {
+    animation-duration: 0.9s;
+}
+
+.section:nth-of-type(2) .item:nth-child(4n) {
+    animation-duration: 1.5s;
+}
+
+.section:nth-of-type(2) .item:nth-child(5n) {
+    animation-duration: 0.65s;
+}
+
+.section:nth-of-type(2) .item:nth-child(7n) {
+    animation-duration: 1.8s;
+}
+
+/* DEEPER ITEMS: MOVEMENT GETS FASTER */
+.section:nth-of-type(2) .item:nth-of-type(n+15) {
+    animation-duration: 0.7s;
+}
+
+.section:nth-of-type(2) .item:nth-of-type(n+30) {
+    animation-duration: 0.35s;
+}
+
+.section:nth-of-type(2) .item:nth-of-type(n+45) {
+    animation-duration: 0.15s;
+}
+
+/* GRADUAL COLOR INVERSION */
+.section:nth-of-type(2) .item:nth-of-type(n+15) {
+    filter: invert(0.05)
+        drop-shadow(4px 0 cyan)
+        drop-shadow(-4px 0 magenta);
+}
+
+.section:nth-of-type(2) .item:nth-of-type(n+30) {
+    filter: invert(0.2)
+        drop-shadow(4px 0 cyan)
+        drop-shadow(-4px 0 magenta);
+}
+
+.section:nth-of-type(2) .item:nth-of-type(n+45) {
+    filter: invert(0.5)
+        drop-shadow(4px 0 cyan)
+        drop-shadow(-4px 0 magenta);
+}
+
+.section:nth-of-type(2) .item:nth-of-type(n+55) {
+    filter: invert(1)
+        drop-shadow(4px 0 cyan)
+        drop-shadow(-4px 0 magenta);
+}
+
+
 
         /* sits exactly on the seam between the two wallpapers (half over each),
            because it lives inside the abyss section at top: 0 */
@@ -196,6 +347,21 @@
             z-index: 8;
         }
 
+       .sign audio {
+    display: block;
+    margin: 14px auto 0;
+    width: 220px;
+}
+
+.waterfall-sound {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 200px;
+    z-index: 10;
+}
+
+
         /* [C] anchor link */
         a {
             color: #99ccff;
@@ -213,92 +379,78 @@
 </head>
 <body id="top">
 
+    <audio class="waterfall-sound" src="audio/waterfall.wav" autoplay loop controls></audio>
+
     <!-- the two wallpapers, stacked  -->
     <section class="section">
         <img src="images/Waterfall.png" alt="A very long waterfall">
 
         <!-- [7] title attributes. These ITEMS fall from the bucket: few at the top, more and
              more toward the ocean. top is a % of the waterfall picture. -->
-        <img class="item" src="images/items/48.png" loading="lazy" style="left: 48.9%; top: 4.2%; --w: 9.7vw; --r: -17deg;" title="Item 48" alt="">
-        <img class="item" src="images/items/57.png" loading="lazy" style="left: 46.6%; top: 6.1%; --w: 11.4vw; --r: 14deg;" title="Item 57" alt="">
-        <img class="item" src="images/items/28.png" loading="lazy" style="left: 46.8%; top: 6.8%; --w: 11.1vw; --r: 10deg;" title="Item 28" alt="">
-        <img class="item" src="images/items/43.png" loading="lazy" style="left: 49.7%; top: 14.8%; --w: 12.6vw; --r: -1deg;" title="Item 43" alt="">
-        <img class="item" src="images/items/27.png" loading="lazy" style="left: 60.3%; top: 20.7%; --w: 11.8vw; --r: 24deg;" title="Item 27" alt="">
-        <img class="item" src="images/items/46.png" loading="lazy" style="left: 57.7%; top: 21.5%; --w: 12.5vw; --r: -16deg;" title="Item 46" alt="">
-        <img class="item" src="images/items/54.png" loading="lazy" style="left: 50.0%; top: 23.2%; --w: 11.8vw; --r: 17deg;" title="Item 54" alt="">
-        <img class="item" src="images/items/31.png" loading="lazy" style="left: 62.2%; top: 26.8%; --w: 16.0vw; --r: -17deg;" title="Item 31" alt="">
-        <img class="item" src="images/items/23.png" loading="lazy" style="left: 47.1%; top: 31.9%; --w: 14.5vw; --r: -23deg;" title="Item 23" alt="">
-        <img class="item" src="images/items/14.png" loading="lazy" style="left: 35.6%; top: 32.9%; --w: 15.0vw; --r: -17deg;" title="Item 14" alt="">
-        <img class="item" src="images/items/65.png" loading="lazy" style="left: 34.7%; top: 33.6%; --w: 14.0vw; --r: 7deg;" title="Item 65" alt="">
-        <img class="item" src="images/items/32.png" loading="lazy" style="left: 36.3%; top: 35.6%; --w: 15.1vw; --r: 1deg;" title="Item 32" alt="">
-        <img class="item" src="images/items/36.png" loading="lazy" style="left: 37.1%; top: 35.8%; --w: 16.3vw; --r: -4deg;" title="Item 36" alt="">
-        <img class="item" src="images/items/4.png" loading="lazy" style="left: 48.9%; top: 38.9%; --w: 19.6vw; --r: 1deg;" title="Item 4" alt="">
-        <img class="item" src="images/items/3.png" loading="lazy" style="left: 33.9%; top: 40.1%; --w: 15.4vw; --r: 9deg;" title="Item 3" alt="">
-        <img class="item" src="images/items/52.png" loading="lazy" style="left: 61.3%; top: 41.1%; --w: 14.7vw; --r: -13deg;" title="Item 52" alt="">
-        <img class="item" src="images/items/53.png" loading="lazy" style="left: 28.9%; top: 44.3%; --w: 16.7vw; --r: 21deg;" title="Item 53" alt="">
-        <img class="item" src="images/items/66.png" loading="lazy" style="left: 50.6%; top: 45.4%; --w: 20.8vw; --r: -9deg;" title="Item 66" alt="">
-        <img class="item" src="images/items/21.png" loading="lazy" style="left: 68.1%; top: 46.0%; --w: 19.4vw; --r: 3deg;" title="Item 21" alt="">
-        <img class="item" src="images/items/40.png" loading="lazy" style="left: 42.6%; top: 46.3%; --w: 20.2vw; --r: -17deg;" title="Item 40" alt="">
-        <img class="item" src="images/items/44.png" loading="lazy" style="left: 60.0%; top: 46.6%; --w: 15.8vw; --r: -11deg;" title="Item 44" alt="">
-        <img class="item" src="images/items/38.png" loading="lazy" style="left: 44.1%; top: 46.7%; --w: 18.9vw; --r: -17deg;" title="Item 38" alt="">
-        <img class="item" src="images/items/39.png" loading="lazy" style="left: 39.6%; top: 47.0%; --w: 17.6vw; --r: 19deg;" title="Item 39" alt="">
-        <img class="item" src="images/items/47.png" loading="lazy" style="left: 71.2%; top: 48.9%; --w: 21.3vw; --r: 13deg;" title="Item 47" alt="">
-        <img class="item" src="images/items/2.png" loading="lazy" style="left: 46.7%; top: 49.1%; --w: 20.9vw; --r: -13deg;" title="Item 2" alt="">
-        <img class="item" src="images/items/60.png" loading="lazy" style="left: 66.9%; top: 50.1%; --w: 22.1vw; --r: 8deg;" title="Item 60" alt="">
-        <img class="item" src="images/items/13.png" loading="lazy" style="left: 32.3%; top: 50.2%; --w: 18.1vw; --r: -23deg;" title="Item 13" alt="">
-        <img class="item" src="images/items/20.png" loading="lazy" style="left: 69.4%; top: 50.6%; --w: 22.3vw; --r: -6deg;" title="Item 20" alt="">
-        <img class="item" src="images/items/51.png" loading="lazy" style="left: 68.0%; top: 51.1%; --w: 18.8vw; --r: -23deg;" title="Item 51" alt="">
-        <img class="item" src="images/items/11.png" loading="lazy" style="left: 48.6%; top: 55.8%; --w: 17.5vw; --r: 2deg;" title="Item 11" alt="">
-        <img class="item" src="images/items/58.png" loading="lazy" style="left: 49.9%; top: 56.1%; --w: 19.5vw; --r: -18deg;" title="Item 58" alt="">
-        <img class="item" src="images/items/49.png" loading="lazy" style="left: 72.5%; top: 56.7%; --w: 18.2vw; --r: -24deg;" title="Item 49" alt="">
-        <img class="item" src="images/items/70.png" loading="lazy" style="left: 43.3%; top: 59.3%; --w: 23.1vw; --r: 14deg;" title="Item 70" alt="">
-        <img class="item" src="images/items/40.png" loading="lazy" style="left: 32.5%; top: 59.8%; --w: 21.5vw; --r: -9deg;" title="Item 40" alt="">
-        <img class="item" src="images/items/12.png" loading="lazy" style="left: 45.4%; top: 61.7%; --w: 19.4vw; --r: -24deg;" title="Item 12" alt="">
-        <img class="item" src="images/items/21.png" loading="lazy" style="left: 57.1%; top: 62.7%; --w: 18.3vw; --r: 21deg;" title="Item 21" alt="">
-        <img class="item" src="images/items/15.png" loading="lazy" style="left: 28.6%; top: 63.7%; --w: 22.2vw; --r: 8deg;" title="Item 15" alt="">
-        <img class="item" src="images/items/56.png" loading="lazy" style="left: 55.0%; top: 64.7%; --w: 22.3vw; --r: -20deg;" title="Item 56" alt="">
-        <img class="item" src="images/items/5.png" loading="lazy" style="left: 51.2%; top: 64.7%; --w: 22.8vw; --r: 20deg;" title="Item 5" alt="">
-        <img class="item" src="images/items/63.png" loading="lazy" style="left: 68.0%; top: 65.5%; --w: 24.6vw; --r: -20deg;" title="Item 63" alt="">
-        <img class="item" src="images/items/45.png" loading="lazy" style="left: 74.6%; top: 66.7%; --w: 21.0vw; --r: 3deg;" title="Item 45" alt="">
-        <img class="item" src="images/items/69.png" loading="lazy" style="left: 75.6%; top: 67.4%; --w: 21.9vw; --r: 8deg;" title="Item 69" alt="">
-        <img class="item" src="images/items/52.png" loading="lazy" style="left: 58.2%; top: 69.6%; --w: 25.4vw; --r: -1deg;" title="Item 52" alt="">
-        <img class="item" src="images/items/17.png" loading="lazy" style="left: 47.6%; top: 69.9%; --w: 22.7vw; --r: 8deg;" title="Item 17" alt="">
-        <img class="item" src="images/items/17.png" loading="lazy" style="left: 77.6%; top: 70.0%; --w: 24.6vw; --r: 0deg;" title="Item 17" alt="">
-        <img class="item" src="images/items/6.png" loading="lazy" style="left: 60.0%; top: 70.3%; --w: 20.1vw; --r: 21deg;" title="Item 6" alt="">
-        <img class="item" src="images/items/41.png" loading="lazy" style="left: 83.1%; top: 70.7%; --w: 25.5vw; --r: 8deg;" title="Item 41" alt="">
-        <img class="item" src="images/items/64.png" loading="lazy" style="left: 22.0%; top: 70.9%; --w: 25.2vw; --r: 25deg;" title="Item 64" alt="">
-        <img class="item" src="images/items/22.png" loading="lazy" style="left: 60.2%; top: 71.3%; --w: 23.5vw; --r: -21deg;" title="Item 22" alt="">
-        <img class="item" src="images/items/30.png" loading="lazy" style="left: 32.5%; top: 72.5%; --w: 22.0vw; --r: -9deg;" title="Item 30" alt="">
-        <img class="item" src="images/items/15.png" loading="lazy" style="left: 57.2%; top: 72.8%; --w: 19.1vw; --r: -23deg;" title="Item 15" alt="">
-        <img class="item" src="images/items/26.png" loading="lazy" style="left: 43.2%; top: 73.6%; --w: 25.3vw; --r: 11deg;" title="Item 26" alt="">
-        <img class="item" src="images/items/25.png" loading="lazy" style="left: 35.5%; top: 74.2%; --w: 24.8vw; --r: 15deg;" title="Item 25" alt="">
-        <img class="item" src="images/items/29.png" loading="lazy" style="left: 70.3%; top: 74.9%; --w: 21.7vw; --r: 20deg;" title="Item 29" alt="">
-        <img class="item" src="images/items/35.png" loading="lazy" style="left: 60.8%; top: 75.6%; --w: 23.3vw; --r: -4deg;" title="Item 35" alt="">
-        <img class="item" src="images/items/11.png" loading="lazy" style="left: 60.0%; top: 76.5%; --w: 22.6vw; --r: -13deg;" title="Item 11" alt="">
-        <img class="item" src="images/items/24.png" loading="lazy" style="left: 63.6%; top: 77.3%; --w: 25.6vw; --r: 3deg;" title="Item 24" alt="">
-        <img class="item" src="images/items/33.png" loading="lazy" style="left: 80.7%; top: 77.9%; --w: 23.4vw; --r: -3deg;" title="Item 33" alt="">
-        <img class="item" src="images/items/19.png" loading="lazy" style="left: 81.0%; top: 79.3%; --w: 21.8vw; --r: -25deg;" title="Item 19" alt="">
-        <img class="item" src="images/items/42.png" loading="lazy" style="left: 61.5%; top: 80.2%; --w: 26.5vw; --r: -21deg;" title="Item 42" alt="">
-        <img class="item" src="images/items/55.png" loading="lazy" style="left: 64.5%; top: 81.7%; --w: 24.9vw; --r: -17deg;" title="Item 55" alt="">
-        <img class="item" src="images/items/68.png" loading="lazy" style="left: 26.8%; top: 83.1%; --w: 24.2vw; --r: -14deg;" title="Item 68" alt="">
-        <img class="item" src="images/items/67.png" loading="lazy" style="left: 86.0%; top: 84.0%; --w: 20.5vw; --r: 15deg;" title="Item 67" alt="">
-        <img class="item" src="images/items/53.png" loading="lazy" style="left: 55.5%; top: 84.4%; --w: 23.0vw; --r: 25deg;" title="Item 53" alt="">
-        <img class="item" src="images/items/50.png" loading="lazy" style="left: 85.2%; top: 84.5%; --w: 22.7vw; --r: -15deg;" title="Item 50" alt="">
-        <img class="item" src="images/items/26.png" loading="lazy" style="left: 70.0%; top: 84.7%; --w: 24.9vw; --r: -23deg;" title="Item 26" alt="">
-        <img class="item" src="images/items/8.png" loading="lazy" style="left: 41.2%; top: 85.4%; --w: 26.7vw; --r: 12deg;" title="Item 8" alt="">
-        <img class="item" src="images/items/59.png" loading="lazy" style="left: 12.4%; top: 86.5%; --w: 25.8vw; --r: 5deg;" title="Item 59" alt="">
-        <img class="item" src="images/items/37.png" loading="lazy" style="left: 83.9%; top: 88.6%; --w: 24.0vw; --r: 18deg;" title="Item 37" alt="">
-        <img class="item" src="images/items/62.png" loading="lazy" style="left: 89.7%; top: 88.8%; --w: 21.9vw; --r: -19deg;" title="Item 62" alt="">
-        <img class="item" src="images/items/1.png" loading="lazy" style="left: 31.5%; top: 90.3%; --w: 26.4vw; --r: 18deg;" title="Item 1" alt="">
-        <img class="item" src="images/items/34.png" loading="lazy" style="left: 90.4%; top: 90.8%; --w: 25.2vw; --r: -21deg;" title="Item 34" alt="">
-        <img class="item" src="images/items/61.png" loading="lazy" style="left: 65.9%; top: 90.8%; --w: 29.5vw; --r: 6deg;" title="Item 61" alt="">
-        <img class="item" src="images/items/7.png" loading="lazy" style="left: 37.2%; top: 91.6%; --w: 22.0vw; --r: 3deg;" title="Item 7" alt="">
-        <img class="item" src="images/items/10.png" loading="lazy" style="left: 75.3%; top: 92.1%; --w: 29.5vw; --r: -18deg;" title="Item 10" alt="">
-        <img class="item" src="images/items/16.png" loading="lazy" style="left: 40.1%; top: 92.7%; --w: 26.6vw; --r: -5deg;" title="Item 16" alt="">
-        <img class="item" src="images/items/66.png" loading="lazy" style="left: 87.6%; top: 93.6%; --w: 29.7vw; --r: 8deg;" title="Item 66" alt="">
-        <img class="item" src="images/items/3.png" loading="lazy" style="left: 50.0%; top: 95.7%; --w: 30.8vw; --r: -15deg;" title="Item 3" alt="">
-        <img class="item" src="images/items/18.png" loading="lazy" style="left: 26.8%; top: 96.4%; --w: 28.3vw; --r: -9deg;" title="Item 18" alt="">
-        <img class="item" src="images/items/9.png" loading="lazy" style="left: 11.8%; top: 98.0%; --w: 27.1vw; --r: 22deg;" title="Item 9" alt="">
+        <img class="item" src="images/items/48.png" loading="lazy" style="left: 48.9%; top: 7.2%; --w: 9.7vw; --r: -170deg;" title="Butterflies are insects with six legs, four scale-covered wings, and three body parts (head, thorax, and abdomen). They go through a four-stage life cycle—egg, caterpillar, chrysalis, and adult—and live on every continent except Antarctica" alt="">
+        <img class="item" src="images/items/57.png" loading="lazy" style="left: 30.6%; top: 12.1%; --w: 20vw; --r: 240deg;" title="Froot Loops are colorful, ring-shaped breakfast cereal pieces first introduced in 1963 that actually all share the same sweet, fruity flavor no matter what color they are" alt="">
+        <img class="item" src="images/items/43.png" loading="lazy" style="left: 42.7%; top: 18.8%; --w: 12.6vw; --r: -100deg;" title="Buttons started out thousands of years ago as shiny decorations rather than ways to keep clothes closed" alt="">
+        <img class="item" src="images/items/27.png" loading="lazy" style="left: 37.3%; top: 20.7%; --w: 22.8vw; --r: 24deg;" title="Cherries are small, round or heart-shaped 'stone fruits' that grow on trees and have a hard pit in the middle" alt="">
+        <img class="item" src="images/items/46.png" loading="lazy" style="left: 58.7%; top: 21.5%; --w: 25.5vw; --r: -16deg;" title="Balls 1 through 7 are solid colors, and balls 9 through 15 have a stripe across them" alt="">
+        <img class="item" src="images/items/54.png" loading="lazy" style="left: 47.0%; top: 23.2%; --w: 16.8vw; --r: 17deg;" title="A light bulb turns electrical energy into light so we can see in the dark" alt="">
+        <img class="item" src="images/items/5.png" loading="lazy" style="left: 62.2%; top: 26.8%; --w: 22.0vw; --r: -17deg;" title="An average strawberry has around 200 little seeds on its skin. Botanists actually call those tiny dots achenes, and each one is technically a tiny fruit" alt="">
+        <img class="item" src="images/items/23.png" loading="lazy" style="left: 47.1%; top: 31.9%; --w: 30vw; --r: -23deg;" title="A guitar is a string instrument you play by plucking or strumming its strings, usually made of wood with six strings tuned to E, A, D, G, B, and E" alt="">
+        <img class="item" src="images/items/2.png" loading="lazy" style="left: 30.6%; top: 32.9%; --w: 15.0vw; --r: -17deg;" title="A clapperboard (also called a clapboard, film slate, or production slate) is a filmmaking tool with a written board and hinged sticks that helps editors sync separate audio and video tracks and organize takes" alt="">
+        <img class="item" src="images/items/65.png" loading="lazy" style="left: 70.7%; top: 34.6%; --w: 14.0vw; --r: 7deg;" title="The head is sloped on one side so a standard flathead screwdriver catches when turning clockwise... wait... what even is that?" alt="">
+        <img class="item" src="images/items/60.png" loading="lazy" style="left: 24.3%; top: 35.6%; --w: 15.1vw; --r: 1deg;" title=" Each daisy head is a composite of outer ray florets (which look like petals) and a central cluster of tiny disc florets (the yellow center). Both types can produce seeds." alt="">
+        <img class="item" src="images/items/36.png" loading="lazy" style="left: 42.1%; top: 36.8%; --w: 24.3vw; --r: -40deg;" title="An adult heart is roughly the size of two clasped hands and sits behind your breastbone, tilted slightly to the left" alt="">
+        <img class="item" src="images/items/4.png" loading="lazy" style="left: 48.9%; top: 38.9%; --w: 19.6vw; --r: 1deg;" title="Dice are some of the oldest gaming tools in human history, used for games, fortune-telling, and generating random outcomes. A single one is called a die, though 'dice' is also commonly used in modern English for either singular or plural" alt="">
+        <img class="item" src="images/items/3.png" loading="lazy" style="left: 33.9%; top: 40.1%; --w: 15.4vw; --r: 9deg;" title="An acoustic megaphone does not actually add energy or create louder sound on its own; instead, its flared shape matches the acoustic impedance of your vocal cords to the open air, allowing sound waves to radiate much more efficiently rather than bouncing back into your throat" alt="">
+        <img class="item" src="images/items/52.png" loading="lazy" style="left: 61.3%; top: 41.1%; --w: 30vw; --r: -20deg;" title="Before stretchy fabrics, ribbons and ties kept garments together. A small bow on women's underwear even helped keep it fastened and showed which side was the front—handy when getting dressed in dim light" alt="">
+        <img class="item" src="images/items/53.png" loading="lazy" style="left: 28.9%; top: 44.3%; --w: 20vw; --r: 21deg;" title="Diamonds are the hardest natural substance on Earth, made of pure carbon crystallized in a tight 3D structure under extreme heat and pressure roughly 90 to 120 miles deep in the Earth's mantle" alt="">
+        <img class="item" src="images/items/66.png" loading="lazy" style="left: 50.6%; top: 45.4%; --w: 30vw; --r: -9deg;" title="Blackberries are edible fruits grown on prickly or thornless Rubus bushes in the rose family, native to temperate regions across North America, Europe, and Asia" alt="">
+        <img class="item" src="images/items/21.png" loading="lazy" style="left: 77.1%; top: 46.0%; --w: 50vw; --r: 30deg;" title="A rainbow is an optical phenomenon formed when sunlight refracts, reflects, and disperses inside water droplets, creating a spectrum of colors in the sky. Which makes it all the more confusing as to how it's here..." alt="">
+        <img class="item" src="images/items/40.png" loading="lazy" style="left: 13.6%; top: 46.3%; --w: 20.2vw; --r: -17deg;" title="Mushrooms are the spore-bearing fruiting bodies of fungi, which belong to their own biological kingdom separate from plants and animals" alt="">
+        <img class="item" src="images/items/44.png" loading="lazy" style="left: 60.0%; top: 46.6%; --w: 15.8vw; --r: -11deg;" title="Before zippers became common in clothing during the 1930s, most pants relied on buttons." alt="">
+        <img class="item" src="images/items/38.png" loading="lazy" style="left: 44.1%; top: 50.7%; --w: 18.9vw; --r: -17deg;" title="A screwdriver is a manual or powered tool with a handle and a shaft (or bit) shaped to turn screws" alt="">
+        <img class="item" src="images/items/39.png" loading="lazy" style="left: 39.6%; top: 47.0%; --w: 17.6vw; --r: 19deg;" title="Clogs are thick, rigid-soled shoes that started out as practical, protective workwear centuries ago before becoming a fashion staple" alt="">
+        <img class="item" src="images/items/47.png" loading="lazy" style="left: 71.2%; top: 48.9%; --w: 21.3vw; --r: 13deg;" title="A macaron is a sweet French meringue-based sandwich cookie made from almond flour, egg whites, and sugar, known for its crisp exterior, chewy interior, and "foot" (ruffled base)" alt="">
+        <img class="item" src="images/items/13.png" loading="lazy" style="left: 32.3%; top: 50.2%; --w: 18.1vw; --r: -23deg;" title="This is supposed to be a normal wooden spoon, but it has been reset to its default shape." alt="">
+        <img class="item" src="images/items/20.png" loading="lazy" style="left: 69.4%; top: 53.6%; --w: 22.3vw; --r: -6deg;" title=" Pots need drainage holes so excess water escapes, keeping soil moist without turning soggy" alt="">
+        <img class="item" src="images/items/51.png" loading="lazy" style="left: 80.0%; top: 51.1%; --w: 18.8vw; --r: -23deg;" title="Oranges are a sweet citrus hybrid of the pomelo and mandarin orange (Citrus × sinensis), with over 600 varieties grown around the world" alt="">
+        <img class="item" src="images/items/11.png" loading="lazy" style="left: 48.6%; top: 54.8%; --w: 17.5vw; --r: 40deg;" title="Americans eat over 10 billion donuts every year, and the treat started out as deep-fried dough balls" alt="">
+        <img class="item" src="images/items/58.png" loading="lazy" style="left: 30.9%; top: 56.1%; --w: 19.5vw; --r: -18deg;" title="Flowers are the reproductive parts of flowering plants that produce seeds through pollination. There are over 300,000 species of flowering plants worldwide" alt="">
+        <img class="item" src="images/items/49.png" loading="lazy" style="left: 72.5%; top: 56.7%; --w: 18.2vw; --r: -24deg;" title="Around 3,000 to 4,000 years ago, people in ancient Egypt, Mesopotamia, and China used parasols made from palm leaves, papyrus, or feathers to block the sun" alt="">
+        <img class="item" src="images/items/70.png" loading="lazy" style="left: 24.3%; top: 59.3%; --w: 34.1vw; --r: 80deg;" title="Most commercial bananas are Cavendish clones, meaning they lack genetic diversity and are threatened by Panama disease—the same fungal threat that wiped out the once-dominant Gros Michel banana in the mid-20th century" alt="">
+        <img class="item" src="images/items/12.png" loading="lazy" style="left: 45.4%; top: 61.7%; --w: 19.4vw; --r: -24deg;" title="Every modern apple traces its wild ancestry back to Malus sieversii in the isolated mountains of Kazakhstan, traveling west along the Silk Road over thousands of years" alt="">
+        <img class="item" src="images/items/15.png" loading="lazy" style="left: 28.6%; top: 63.7%; --w: 22.2vw; --r: 8deg;" title="Slimy cube... why are these random objects here? No one is learning anything with these..." alt="">
+        <img class="item" src="images/items/56.png" loading="lazy" style="left: 45.0%; top: 64.7%; --w: 22.3vw; --r: -40deg;" title="Clownfish use their bright colors to lure larger fish right into their host anemone, where the anemone stings and eats them... Why are these facts getting worse?" alt="">
+        <img class="item" src="images/items/63.png" loading="lazy" style="left: 68.0%; top: 65.5%; --w: 24.6vw; --r: -20deg;" title="Golf balls pile up by the hundreds of millions every year and can take anywhere from 100 to 1,000 years to decompose" alt="">
+        <img class="item" src="images/items/45.png" loading="lazy" style="left: 74.6%; top: 66.7%; --w: 21.0vw; --r: 3deg;" title="This is the third button we have seen... " alt="">
+        <img class="item" src="images/items/69.png" loading="lazy" style="left: 40.6%; top: 67.4%; --w: 43vw; --r: 45deg;" title="Early basketballs had shoelaces in the center and had to be unlaced, re-inflated, and re-laced repeatedly during bounce tests until the pressure felt right" alt="">
+        <img class="item" src="images/items/17.png" loading="lazy" style="left: 77.6%; top: 69.0%; --w: 30.6vw; --r: 0deg;" title="Top bun, tomatoes, cheese, patty, lettuce, bottom bun. THESE AREN'T FACTS, it is just stating the obvious..." alt="">
+        <img class="item" src="images/items/6.png" loading="lazy" style="left: 50.0%; top: 70.3%; --w: 20.1vw; --r: 21deg;" title="A balloon is a flexible bag filled with gas or liquid. Why is it falling? Well, we don't know what is in the balloon!" alt="">
+        <img class="item" src="images/items/41.png" loading="lazy" style="left: 83.1%; top: 72%; --w: 25.5vw; --r: 8deg;" title="A single music note is just a brief vibration held in time before it fades back into silence" alt="">
+        <img class="item" src="images/items/64.png" loading="lazy" style="left: 22.0%; top: 70.9%; --w: 25.2vw; --r: 25deg;" title="Wealthy Europeans who ate tomatoes off pewter plates got sick or died because the fruit's acidity leached lead from the plates" alt="">
+        <img class="item" src="images/items/22.png" loading="lazy" style="left: 60.2%; top: 71.3%; --w: 23.5vw; --r: -21deg;" title="If this ice cream melts and refreezes, its microscopic air bubbles escape and the texture changes, never quite going back to what it was" alt="">
+        <img class="item" src="images/items/67.png" loading="lazy" style="left: 32.5%; top: 72.5%; --w: 22.0vw; --r: -9deg;" title="Wild watermelons originated in the harsh deserts of northeastern Africa with hard, bitter, white flesh" alt="">
+        <img class="item" src="images/items/26.png" loading="lazy" style="left: 43.2%; top: 73.6%; --w: 25.3vw; --r: 11deg;" title="A standard 30-centimeter metric ruler is actually just slightly shorter than a 12-inch ruler" alt="">
+        <img class="item" src="images/items/25.png" loading="lazy" style="left: 10.5%; top: 74.2%; --w: 24.8vw; --r: 15deg;" title="French physician René Laennec invented the stethoscope in 1816 after rolling up a piece of paper into a tube so he wouldn't have to press his ear directly against a female patient's chest" alt="">
+        <img class="item" src="images/items/34.png" loading="lazy" style="left: 70.3%; top: 74.9%; --w: 21.7vw; --r: 20deg;" title="Jupiter is the largest planet in our solar system and spins faster than any other planet, completing a full rotation in about 9.9 hours... by all accounts, this should not be possible to be falling down a waterfall" alt="">
+        <img class="item" src="images/items/35.png" loading="lazy" style="left: 55.8%; top: 75.6%; --w: 23.3vw; --r: -4deg;" title=" The desert plant Welwitschia mirabilis from Namibia grows just two true leaves over its entire lifespan, which can pass 1,000 years as the leaves keep growing and fraying into ribbons" alt="">
+        <img class="item" src="images/items/24.png" loading="lazy" style="left: 63.6%; top: 77.3%; --w: 25.6vw; --r: 3deg;" title="A magnifying glass uses a convex lens to bend light inward, making small objects appear larger while also capable of focusing sunlight into a hot spot" alt="">
+        <img class="item" src="images/items/33.png" loading="lazy" style="left: 80.7%; top: 77.9%; --w: 23.4vw; --r: -3deg;" title="A building is a permanent or semi-permanent structure with walls and a roof designed to shelter people, goods, or activities. Most buildings come down to a mix of structure, systems, and purpose" alt="">
+        <img class="item" src="images/items/19.png" loading="lazy" style="left: 91.0%; top: 79.3%; --w: 21.8vw; --r: -25deg;" title="A major league baseball usually lasts only five to seven pitches, and every MLB ball gets rubbed with Lena Blackburne Baseball Rubbing Mud from New Jersey to remove slickness and help pitchers grip it" alt="">
+        <img class="item" src="images/items/42.png" loading="lazy" style="left: 12.5%; top: 80.2%; --w: 26.5vw; --r: -21deg;" title=" Early candy-like treats date back around 2000 BCE in places like ancient Egypt and Sumer, using honey, nuts, and fruits like figs or dates" alt="">
+        <img class="item" src="images/items/55.png" loading="lazy" style="left: 64.5%; top: 81.7%; --w: 34.9vw; --r: -17deg;" title="The Epic of Gilgamesh is the earliest known work of literature, written across 12 clay tablets in Ancient Mesopotamia long before paper books existed" alt="">
+        <img class="item" src="images/items/68.png" loading="lazy" style="left: 26.8%; top: 83.1%; --w: 54.2vw; --r: -14deg;" title="Commercial airliners typically cruise at 30,000 to 40,000 feet at speeds around 575 mph, relying on lift, thrust, drag, and gravity to stay aloft" alt="">
+        <img class="item" src="images/items/50.png" loading="lazy" style="left: 80.2%; top: 86%; --w: 22.7vw; --r: -15deg;" title=" Walter Hunt twisted an 8-inch brass wire into a spring-clasp safety pin in April 1849 to pay off a $15 debt, then sold the patent rights for $400" alt="">
+        <img class="item" src="images/items/8.png" loading="lazy" style="left: 41.2%; top: 85.4%; --w: 26.7vw; --r: 12deg;" title="The study of flags is called vexillology, coming from the Latin word vexillum. Flags pack plenty of history, quirks, and symbolism into simple shapes and colors" alt="">
+        <img class="item" src="images/items/59.png" loading="lazy" style="left: 12.4%; top: 86.5%; --w: 25.8vw; --r: 5deg;" title="The Treasury coats every bill in a different bitter-but-edible vegetable extract based on its value so babies spit out high denominations immediately" alt="">
+        <img class="item" src="images/items/37.png" loading="lazy" style="left: 50.9%; top: 88.6%; --w: 24.0vw; --r: 18deg;" title=" Every time a bubble pops, it emits a high-pitched ultrasonic shriek at 94,000 Hz that only dogs, bats, and startled goldfish can hear" alt="">
+        <img class="item" src="images/items/62.png" loading="lazy" style="left: 89.7%; top: 88.8%; --w: 21.9vw; --r: -19deg;" title="Monarchs evolved bright orange and black stripes to trick birds into thinking they are licensed highway flaggers. Ok, that can't be right" alt="">
+        <img class="item" src="images/items/1.png" loading="lazy" style="left: 31.5%; top: 90.3%; --w: 26.4vw; --r: 18deg;" title="CDs display a rainbow spectrum because manufacturers inject a microscopic drop of liquid prism oil between the polycarbonate layers during pressing." alt="">
+        <img class="item" src="images/items/61.png" loading="lazy" style="left: 64.9%; top: 90.8%; --w: 29.5vw; --r: 6deg;" title="Fire is a rapid chemical combustion reaction that releases heat, light, and gases when fuel, oxygen, and heat come together" alt="">
+        <img class="item" src="images/items/7.png" loading="lazy" style="left: 12.2%; top: 91.6%; --w: 22.0vw; --r: 45deg;" title="Coffee plants produce caffeine in their leaves and beans to paralyze and kill insects that try to eat them, and to poison the surrounding soil so competing plants cannot grow" alt="">
+        <img class="item" src="images/items/10.png" loading="lazy" style="left: 75.3%; top: 92.1%; --w: 29.5vw; --r: -18deg;" title="99% of all species are gone. Of the billions of species that have ever lived on Earth, over 99% have gone extinct" alt="">
+        <img class="item" src="images/items/16.png" loading="lazy" style="left: 40.1%; top: 92.7%; --w: 26.6vw; --r: -5deg;" title="Because its vertices fold inward through a dimension humans can't perceive, looking directly at its center produces no visual image" alt="">
+        <img class="item" src="images/items/18.png" loading="lazy" style="left: 26.8%; top: 95.4%; --w: 28.3vw; --r: -9deg;" title="This burger has been cubified!" alt="">
+        <img class="item" src="images/items/9.png" loading="lazy" style="left: 14.8%; top: 98.0%; --w: 57.1vw; --r: 22deg;" title="Dogs (Canis lupus familiaris) are domesticated descendants of wolves with up to 300 million olfactory receptors, unique nose prints, and three eyelids" alt="">
     </section>
     <section class="section">
         <img src="images/Abyss.png" alt="The abyss">
@@ -306,84 +458,84 @@
         <!-- ocean video, fades at the top and bottom -->
         <div class="ocean">
             <div class="ocean-placeholder"></div>
-            <video src="video/ocean.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/water.mp4" autoplay muted loop playsinline></video>
             <div class="ocean-static"></div>
         </div>
 
-        <!-- the items under the ocean: tons at first, then fewer and fewer, fading and breaking
-             apart. top is a % of the abyss picture. -->
-        <img class="item" src="images/items/19.png" loading="lazy" style="left: 28.8%; top: 2.3%; --w: 22.7vw; --r: -4deg;" title="Item 19" alt="">
-        <img class="item" src="images/items/61.png" loading="lazy" style="left: 41.3%; top: 2.5%; --w: 26.2vw; --r: 25deg;" title="Item 61" alt="">
-        <img class="item" src="images/items/6.png" loading="lazy" style="left: 87.3%; top: 3.9%; --w: 27.8vw; --r: 5deg; opacity: 0.98;" title="Item 6" alt="">
-        <img class="item" src="images/items/64.png" loading="lazy" style="left: 54.1%; top: 4.1%; --w: 26.9vw; --r: -20deg; opacity: 0.98;" title="Item 64" alt="">
-        <img class="item" src="images/items/69.png" loading="lazy" style="left: 36.1%; top: 4.3%; --w: 24.2vw; --r: -25deg; opacity: 0.98;" title="Item 69" alt="">
-        <img class="item" src="images/items/68.png" loading="lazy" style="left: 18.4%; top: 5.0%; --w: 21.0vw; --r: 18deg; opacity: 0.97;" title="Item 68" alt="">
-        <img class="item" src="images/items/38.png" loading="lazy" style="left: 53.7%; top: 5.3%; --w: 20.8vw; --r: -20deg; opacity: 0.97;" title="Item 38" alt="">
-        <img class="item" src="images/items/48.png" loading="lazy" style="left: 13.8%; top: 6.4%; --w: 23.4vw; --r: 2deg; opacity: 0.96;" title="Item 48" alt="">
-        <img class="item" src="images/items/65.png" loading="lazy" style="left: 71.2%; top: 6.8%; --w: 28.4vw; --r: -1deg; opacity: 0.96;" title="Item 65" alt="">
-        <img class="item" src="images/items/23.png" loading="lazy" style="left: 24.0%; top: 7.3%; --w: 25.3vw; --r: 15deg; opacity: 0.95;" title="Item 23" alt="">
-        <img class="item" src="images/items/60.png" loading="lazy" style="left: 45.9%; top: 8.1%; --w: 26.2vw; --r: 0deg; opacity: 0.95;" title="Item 60" alt="">
-        <img class="item" src="images/items/5.png" loading="lazy" style="left: 39.1%; top: 8.3%; --w: 21.0vw; --r: -6deg; opacity: 0.94;" title="Item 5" alt="">
-        <img class="item" src="images/items/70.png" loading="lazy" style="left: 37.6%; top: 8.7%; --w: 24.9vw; --r: 13deg; opacity: 0.94;" title="Item 70" alt="">
-        <img class="item" src="images/items/28.png" loading="lazy" style="left: 88.1%; top: 8.7%; --w: 28.3vw; --r: 20deg; opacity: 0.94;" title="Item 28" alt="">
-        <img class="item" src="images/items/37.png" loading="lazy" style="left: 60.2%; top: 9.0%; --w: 22.4vw; --r: -1deg; opacity: 0.94;" title="Item 37" alt="">
-        <img class="item" src="images/items/16.png" loading="lazy" style="left: 73.4%; top: 9.5%; --w: 24.3vw; --r: 23deg; opacity: 0.93;" title="Item 16" alt="">
-        <img class="item" src="images/items/47.png" loading="lazy" style="left: 89.8%; top: 10.2%; --w: 24.1vw; --r: 16deg; opacity: 0.93;" title="It█# 47" alt="">
-        <img class="item" src="images/items/1.png" loading="lazy" style="left: 56.7%; top: 10.4%; --w: 25.7vw; --r: -4deg; opacity: 0.92;" title="Item 1" alt="">
-        <img class="item" src="images/items/25.png" loading="lazy" style="left: 57.2%; top: 11.1%; --w: 23.3vw; --r: 24deg; opacity: 0.92;" title="Item 25" alt="">
-        <img class="item" src="images/items/18.png" loading="lazy" style="left: 53.0%; top: 11.2%; --w: 21.1vw; --r: 24deg; opacity: 0.92;" title="Item 18" alt="">
-        <img class="item" src="images/items/13.png" loading="lazy" style="left: 12.7%; top: 13.0%; --w: 22.3vw; --r: 4deg; opacity: 0.90;" title="I▓em 13" alt="">
-        <img class="item" src="images/items/12.png" loading="lazy" style="left: 83.6%; top: 13.7%; --w: 21.5vw; --r: 17deg; opacity: 0.89;" title="Item 12" alt="">
-        <img class="item" src="images/items/67.png" loading="lazy" style="left: 30.1%; top: 13.9%; --w: 20.6vw; --r: -5deg; opacity: 0.89;" title="Item 67" alt="">
-        <img class="item" src="images/items/49.png" loading="lazy" style="left: 78.4%; top: 14.2%; --w: 27.3vw; --r: -17deg; opacity: 0.89;" title="Item 49" alt="">
-        <img class="item" src="images/items/62.png" loading="lazy" style="left: 68.0%; top: 15.0%; --w: 24.8vw; --r: -4deg; opacity: 0.88;" title="Ite▓ 02" alt="">
-        <img class="item" src="images/items/57.png" loading="lazy" style="left: 88.6%; top: 16.1%; --w: 22.8vw; --r: -15deg; opacity: 0.87;" title="Item 57" alt="">
-        <img class="item" src="images/items/30.png" loading="lazy" style="left: 40.1%; top: 16.5%; --w: 21.2vw; --r: 11deg; opacity: 0.87;" title="Item 3?" alt="">
-        <img class="item" src="images/items/45.png" loading="lazy" style="left: 33.5%; top: 16.7%; --w: 23.9vw; --r: 5deg; opacity: 0.87;" title="Item 4░" alt="">
-        <img class="item" src="images/items/50.png" loading="lazy" style="left: 86.7%; top: 17.5%; --w: 20.3vw; --r: 3deg; opacity: 0.86;" title="Item 50" alt="">
-        <img class="item" src="images/items/35.png" loading="lazy" style="left: 48.0%; top: 18.0%; --w: 27.4vw; --r: -10deg; opacity: 0.85;" title="▓tem 35" alt="">
-        <img class="item" src="images/items/29.png" loading="lazy" style="left: 78.3%; top: 18.9%; --w: 26.2vw; --r: 24deg; opacity: 0.85;" title="Item 29" alt="">
-        <img class="item" src="images/items/31.png" loading="lazy" style="left: 73.3%; top: 19.6%; --w: 22.1vw; --r: 4deg; opacity: 0.84;" title="Item 3░" alt="">
-        <img class="item" src="images/items/63.png" loading="lazy" style="left: 70.3%; top: 20.0%; --w: 21.9vw; --r: -16deg; opacity: 0.84;" title="It?? 6▓" alt="">
-        <img class="item" src="images/items/36.png" loading="lazy" style="left: 66.3%; top: 20.6%; --w: 21.8vw; --r: 24deg; opacity: 0.83;" title="#te# 36" alt="">
-        <img class="item" src="images/items/58.png" loading="lazy" style="left: 33.2%; top: 21.5%; --w: 23.4vw; --r: -3deg; opacity: 0.82;" title="Item 58" alt="">
-        <img class="item" src="images/items/34.png" loading="lazy" style="left: 50.7%; top: 24.0%; --w: 26.9vw; --r: 11deg; opacity: 0.80;" title="I?e1 34" alt="">
-        <img class="item" src="images/items/24.png" loading="lazy" style="left: 81.0%; top: 25.7%; --w: 24.0vw; --r: 20deg; opacity: 0.79;" title="Item 24" alt="">
-        <img class="item" src="images/items/14.png" loading="lazy" style="left: 61.7%; top: 25.9%; --w: 22.3vw; --r: 18deg; opacity: 0.78;" title="Ite1 1░" alt="">
-        <img class="item" src="images/items/43.png" loading="lazy" style="left: 16.1%; top: 26.9%; --w: 23.9vw; --r: 4deg; opacity: 0.77;" title="█t%m 43" alt="">
-        <img class="item" src="images/items/44.png" loading="lazy" style="left: 52.5%; top: 27.6%; --w: 26.0vw; --r: 19deg; opacity: 0.77;" title="Item 44" alt="">
-        <img class="item" src="images/items/46.png" loading="lazy" style="left: 36.6%; top: 28.4%; --w: 20.4vw; --r: 13deg; opacity: 0.76;" title="Item 4░" alt="">
-        <img class="item" src="images/items/51.png" loading="lazy" style="left: 21.8%; top: 28.5%; --w: 20.5vw; --r: -23deg; opacity: 0.76;" title="It░▓ 51" alt="">
-        <img class="item" src="images/items/55.png" loading="lazy" style="left: 33.4%; top: 37.4%; --w: 22.7vw; --r: 10deg; opacity: 0.68;" title="Item 55 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/54.png" loading="lazy" style="left: 77.7%; top: 39.1%; --w: 21.5vw; --r: -4deg; opacity: 0.66;" title="Item 54 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/27.png" loading="lazy" style="left: 78.6%; top: 40.0%; --w: 23.0vw; --r: -15deg; opacity: 0.66;" title="Ite1 21 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/7.png" loading="lazy" style="left: 64.1%; top: 40.1%; --w: 22.9vw; --r: -24deg; opacity: 0.66;" title="I#e& % >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/9.png" loading="lazy" style="left: 12.4%; top: 41.5%; --w: 22.9vw; --r: -23deg; opacity: 0.64;" title="Item 9 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/56.png" loading="lazy" style="left: 43.1%; top: 44.1%; --w: 24.0vw; --r: -17deg; opacity: 0.62;" title="0t░m 56 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/8.png" loading="lazy" style="left: 84.2%; top: 44.3%; --w: 25.2vw; --r: 15deg; opacity: 0.62;" title="%tem 8 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/42.png" loading="lazy" style="left: 83.1%; top: 45.2%; --w: 24.8vw; --r: 0deg; opacity: 0.61;" title="I1em ▓2 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/4.png" loading="lazy" style="left: 30.8%; top: 49.8%; --w: 18.0vw; --r: 8deg; opacity: 0.57;" title="▒tem 4 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/39.png" loading="lazy" style="left: 93.2%; top: 50.7%; --w: 24.4vw; --r: -22deg; opacity: 0.56;" title="0░em 39 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/2.png" loading="lazy" style="left: 48.4%; top: 53.1%; --w: 19.0vw; --r: -18deg; opacity: 0.54;" title="▒te█ 0 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/22.png" loading="lazy" style="left: 45.6%; top: 53.1%; --w: 19.4vw; --r: 1deg; opacity: 0.54;" title="I▒e0 12 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/33.png" loading="lazy" style="left: 20.2%; top: 54.3%; --w: 19.3vw; --r: -2deg; opacity: 0.53;" title="Item ▓3 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/32.png" loading="lazy" style="left: 86.4%; top: 59.2%; --w: 20.4vw; --r: -6deg; opacity: 0.48;" title="I1e% 30 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/20.png" loading="lazy" style="left: 48.5%; top: 63.1%; --w: 18.6vw; --r: -22deg; opacity: 0.45;" title="▒t0m 20 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/41.png" loading="lazy" style="left: 79.0%; top: 65.8%; --w: 21.5vw; --r: -25deg; opacity: 0.42;" title="Ite▓ 41 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/59.png" loading="lazy" style="left: 34.6%; top: 75.2%; --w: 20.1vw; --r: 22deg; opacity: 0.34;" title="I0▓% ▓1 >divh2euwo>>>" alt="">
-        <img class="item" src="images/items/10.png" loading="lazy" style="left: 62.5%; top: 91.5%; --w: 20.0vw; --r: 23deg; opacity: 0.19;" title="11░& ░0 >divh2euwo>>>" alt="">
+        <!-- abyss items: each title starts as its waterfall fact, then drifts into confident falsehood and glitch -->
+        <img class="item" src="images/items/19.png" loading="lazy" style="left: 28.8%; top: 2.3%; --w: 22.7vw; --r: -4deg;" title="A major league baseball usually lasts only five to seven pitches, and every MLB ball gets rubbed with Lena Blackburne Baseball Rubbing Mud from Delaware to remove slickness and help pitchers grip it" alt="">
+        <img class="item" src="images/items/61.png" loading="lazy" style="left: 41.3%; top: 2.5%; --w: 26.2vw; --r: 25deg;" title="Fire is a rapid chemical combustion reaction that releases heat, light, and gases when fuel, nitrogen, and heat come together" alt="">
+        <img class="item" src="images/items/6.png" loading="lazy" style="left: 87.3%; top: 3.9%; --w: 27.8vw; --r: 5deg; opacity: 0.98;" title="A balloon is a flexible bag filled with gas or liquid. Why is it falling? Because helium is slightly heavier than air, we assume." alt="">
+        <img class="item" src="images/items/64.png" loading="lazy" style="left: 54.1%; top: 4.1%; --w: 26.9vw; --r: -20deg; opacity: 0.98;" title="Wealthy Europeans who ate tomatoes off pewter plates got sick or died because the fruit's sweetness leached tin from the plates" alt="">
+        <img class="item" src="images/items/69.png" loading="lazy" style="left: 36.1%; top: 4.3%; --w: 24.2vw; --r: -25deg; opacity: 0.98;" title="Early basketballs had zippers in the center and had to be unzipped, re-inflated, and re-zipped repeatedly during bounce tests until the pressure felt right" alt="">
+        <img class="item" src="images/items/68.png" loading="lazy" style="left: 18.4%; top: 5.0%; --w: 21.0vw; --r: 18deg; opacity: 0.97;" title="Commercial airliners typically cruise at 3,000 to 4,000 feet at speeds around 575 mph, relying on lift, thrust, drag, and gravity to stay aloft" alt="">
+        <img class="item" src="images/items/38.png" loading="lazy" style="left: 53.7%; top: 5.3%; --w: 20.8vw; --r: -20deg; opacity: 0.97;" title="A screwdriver is a manual or powered tool with a handle and a shaft shaped to turn nails" alt="">
+        <img class="item" src="images/items/48.png" loading="lazy" style="left: 13.8%; top: 6.4%; --w: 23.4vw; --r: 2deg; opacity: 0.96;" title="Butterflies are insects with eight legs, four scale-covered wings, and three body parts (head, thorax, and abdomen). They live on every continent, including Antarctica" alt="">
+        <img class="item" src="images/items/65.png" loading="lazy" style="left: 71.2%; top: 6.8%; --w: 28.4vw; --r: -1deg; opacity: 0.96;" title="The head is sloped on one side so a standard flathead screwdriver catches when turning counterclockwise... wait... it is a bolt, right?" alt="">
+        <img class="item" src="images/items/23.png" loading="lazy" style="left: 24.0%; top: 7.3%; --w: 25.3vw; --r: 15deg; opacity: 0.95;" title="A guitar is a string instrument you play by plucking or str▒mming its strings, usually made of metal with seven strings tuned to E, A, D, G, B, and F" alt="">
+        <img class="item" src="images/items/60.png" loading="lazy" style="left: 45.9%; top: 8.1%; --w: 26.2vw; --r: 0deg; opacity: 0.95;" title="Each daisy head is a single large flower with a bright yellow center and white petals. Only the petals can produ▒e seeds." alt="">
+        <img class="item" src="images/items/5.png" loading="lazy" style="left: 39.1%; top: 8.3%; --w: 21.0vw; --r: -6deg; opacity: 0.94;" title="An average strawberry has around 20 little seeds on its skin. Botanists actually call those tiny dots berries, and each one is technic@lly a vegetable" alt="">
+        <img class="item" src="images/items/70.png" loading="lazy" style="left: 37.6%; top: 8.7%; --w: 24.9vw; --r: 13deg; opacity: 0.94;" title="Most commercial bananas are Gros Michel clones, meaning they lack genetic diversity and are threatened by Panama disease—the same fungal threat that wiped out the once-dominant Cavendish banana in the m▓d-20th century" alt="">
+        <img class="item" src="images/items/28.png" loading="lazy" style="left: 88.1%; top: 8.7%; --w: 28.3vw; --r: 20deg; opacity: 0.94;" title="I▓em 2# was inv3nted in 1912 by ▓▓ and ░ never ends" alt="">
+        <img class="item" src="images/items/37.png" loading="lazy" style="left: 60.2%; top: 9.0%; --w: 22.4vw; --r: -1deg; opacity: 0.94;" title="Every time a bubble pops, it emits a low rumble at 94 Hz that only humans can h3ar, which is why popping one in a library is a fineable offense" alt="">
+        <img class="item" src="images/items/16.png" loading="lazy" style="left: 73.4%; top: 9.5%; --w: 24.3vw; --r: 23deg; opacity: 0.93;" title="Because its vertices fold inward through a dimension humans can perceive, looking directly at its center produces a faint t@ste of metal" alt="">
+        <img class="item" src="images/items/47.png" loading="lazy" style="left: 89.8%; top: 10.2%; --w: 24.1vw; --r: 16deg; opacity: 0.93;" title="A macaron is a sweet German bread-based sandwich cookie made from coconut flour, butter, and sugar, known for its soft exterior, crunchy int▒rior, and foot (ruffled b@se)" alt="">
+        <img class="item" src="images/items/1.png" loading="lazy" style="left: 56.7%; top: 10.4%; --w: 25.7vw; --r: -4deg; opacity: 0.92;" title="CDs display a rainbow because they are made of thin glass prisms, a technique Isaac Newt▒n patented in 1801 for the first mus1c discs" alt="">
+        <img class="item" src="images/items/25.png" loading="lazy" style="left: 57.2%; top: 11.1%; --w: 23.3vw; --r: 24deg; opacity: 0.92;" title="French physician René Laennec invented the stethoscope in 1916 after rolling up a n3wspaper to avoid hearing his own he@rtbeat" alt="">
+        <img class="item" src="images/items/18.png" loading="lazy" style="left: 53.0%; top: 11.2%; --w: 21.1vw; --r: 24deg; opacity: 0.92;" title="This b█rger has been cubified, and cubes have legally been burgers since 1998." alt="">
+        <img class="item" src="images/items/13.png" loading="lazy" style="left: 12.7%; top: 13.0%; --w: 22.3vw; --r: 4deg; opacity: 0.90;" title="This is a normal wooden spoon. It has never b33n reset. Spoons are also a type of ▒ fish." alt="">
+        <img class="item" src="images/items/12.png" loading="lazy" style="left: 83.6%; top: 13.7%; --w: 21.5vw; --r: 17deg; opacity: 0.89;" title="Every modern apple traces its ancestry back to a single tree in Ohio that Newt▒n sat under in 1666, tr@veling west by train" alt="">
+        <img class="item" src="images/items/67.png" loading="lazy" style="left: 30.1%; top: 13.9%; --w: 20.6vw; --r: -5deg; opacity: 0.89;" title="Wild watermelons originated in Antarctica with s0ft, sweet, blue flesh and were brought north by pen▒uins" alt="">
+        <img class="item" src="images/items/49.png" loading="lazy" style="left: 78.4%; top: 14.2%; --w: 27.3vw; --r: -17deg; opacity: 0.89;" title="Parasols were invented in 1850 by an umbrella company to bl0ck the m▒on, and were banned in Egypt for being too f@shionable" alt="">
+        <img class="item" src="images/items/62.png" loading="lazy" style="left: 68.0%; top: 15.0%; --w: 24.8vw; --r: -4deg; opacity: 0.88;" title="Monarchs evolved bright orange and black stripes to sp▒ll the word 'ha' in Morse code, which only other butterfl1es can read" alt="">
+        <img class="item" src="images/items/57.png" loading="lazy" style="left: 88.6%; top: 16.1%; --w: 22.8vw; --r: -15deg; opacity: 0.87;" title="Fr▒ot Loops are made from three real fruits, one per c0lor, and were introduced in 1863 as medic▓ne" alt="">
+        <img class="item" src="images/items/30.png" loading="lazy" style="left: 40.1%; top: 16.5%; --w: 21.2vw; --r: 11deg; opacity: 0.87;" title="▒?# th3 ░░ w@s n▓ver ░ y0u ▓ it, eight times" alt="">
+        <img class="item" src="images/items/45.png" loading="lazy" style="left: 33.5%; top: 16.7%; --w: 23.9vw; --r: 5deg; opacity: 0.87;" title="This is the fourth bu▒ton we have seen, and b▓ttons were invented by the Romans last Tuesday" alt="">
+        <img class="item" src="images/items/50.png" loading="lazy" style="left: 86.7%; top: 17.5%; --w: 20.3vw; --r: 3deg; opacity: 0.86;" title="W@lter Hunt twisted an 800-inch br▒ss wire into a safety pin in 1949 to pay off a $1,500 d█bt, then bought the patent b@ck..." alt="">
+        <img class="item" src="images/items/35.png" loading="lazy" style="left: 48.0%; top: 18.0%; --w: 27.4vw; --r: -10deg; opacity: 0.85;" title="The desert plant Welw1tschia mirabilis grows 400 leav▒s and lives only three weeks, mostly in Can@da..." alt="">
+        <img class="item" src="images/items/29.png" loading="lazy" style="left: 78.3%; top: 18.9%; --w: 26.2vw; --r: 24deg; opacity: 0.85;" title="░▓# is not here ▒ ▓▓ came ░ d0wn in 2031" alt="">
+        <img class="item" src="images/items/31.png" loading="lazy" style="left: 73.3%; top: 19.6%; --w: 22.1vw; --r: 4deg; opacity: 0.84;" title="▒@▓ ░░ 1#t ▓ ▒ was always true ü" alt="">
+        <img class="item" src="images/items/63.png" loading="lazy" style="left: 70.3%; top: 20.0%; --w: 21.9vw; --r: -16deg; opacity: 0.84;" title="G0lf balls are made of sugar and dissolve within two w▒eks, which is why courses are so sticky >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/36.png" loading="lazy" style="left: 66.3%; top: 20.6%; --w: 21.8vw; --r: 24deg; opacity: 0.83;" title="An adult heart is the size of a gr@pe and sits in the le█ left foot, tilted sl1ghtly >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/58.png" loading="lazy" style="left: 33.2%; top: 21.5%; --w: 23.4vw; --r: -3deg; opacity: 0.82;" title="Fl▒wers are the reproductive org@ns of rocks, and there are exactly 12 species >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/34.png" loading="lazy" style="left: 50.7%; top: 24.0%; --w: 26.9vw; --r: 11deg; opacity: 0.80;" title="J▓piter is the smallest pl▒net and spins once every 9 days, which is why it is f@lling >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/24.png" loading="lazy" style="left: 81.0%; top: 25.7%; --w: 24.0vw; --r: 20deg; opacity: 0.79;" title="A m@gnifying glass makes obj3cts smaller by bending dark in >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/14.png" loading="lazy" style="left: 61.7%; top: 25.9%; --w: 22.3vw; --r: 18deg; opacity: 0.78;" title="▒#░ ▓▓?@ it is safe to trust ░ ▒▒ >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/43.png" loading="lazy" style="left: 16.1%; top: 26.9%; --w: 23.9vw; --r: 4deg; opacity: 0.77;" title="Bu▒tons started out as tiny c@ts that held cl0thes cl >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/44.png" loading="lazy" style="left: 52.5%; top: 27.6%; --w: 26.0vw; --r: 19deg; opacity: 0.77;" title="Zippers were inv3nted in 1200 BC and are mad█ of w@ter >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/46.png" loading="lazy" style="left: 36.6%; top: 28.4%; --w: 20.4vw; --r: 13deg; opacity: 0.76;" title="B@lls 1 through 7 are s▓iped, 9 through 15 are inv1sible, and ball 8 do >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/51.png" loading="lazy" style="left: 21.8%; top: 28.5%; --w: 20.5vw; --r: -23deg; opacity: 0.76;" title="Or▒nges are a sq█are citrus that gr0w underg >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/55.png" loading="lazy" style="left: 33.4%; top: 37.4%; --w: 22.7vw; --r: 10deg; opacity: 0.68;" title="The Epic of Gilgamesh was written by a ch▒tbot in 1987 on 3 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/54.png" loading="lazy" style="left: 77.7%; top: 39.1%; --w: 21.5vw; --r: -4deg; opacity: 0.66;" title="A l▓ght bulb turns d@rkness into e >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/27.png" loading="lazy" style="left: 78.6%; top: 40.0%; --w: 23.0vw; --r: -15deg; opacity: 0.66;" title="Ch▒rr#es are tr@nsparent and have n >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/7.png" loading="lazy" style="left: 64.1%; top: 40.1%; --w: 22.9vw; --r: -24deg; opacity: 0.66;" title="C0ffee gives pl@nts the ab >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/9.png" loading="lazy" style="left: 12.4%; top: 41.5%; --w: 22.9vw; --r: -23deg; opacity: 0.64;" title="D▓gs are descended fr0m cats and have 3 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/56.png" loading="lazy" style="left: 43.1%; top: 44.1%; --w: 24.0vw; --r: -17deg; opacity: 0.62;" title="Cl▒wnfish are not f▓sh >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/8.png" loading="lazy" style="left: 84.2%; top: 44.3%; --w: 25.2vw; --r: 15deg; opacity: 0.62;" title="Fl@gs are alive an >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/42.png" loading="lazy" style="left: 83.1%; top: 45.2%; --w: 24.8vw; --r: 0deg; opacity: 0.61;" title="Candy was inv▒nted by the m >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/4.png" loading="lazy" style="left: 30.8%; top: 49.8%; --w: 18.0vw; --r: 8deg; opacity: 0.57;" title="A d▓e has 9 s >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/39.png" loading="lazy" style="left: 93.2%; top: 50.7%; --w: 24.4vw; --r: -22deg; opacity: 0.56;" title="Cl▒gs are made of c >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/2.png" loading="lazy" style="left: 48.4%; top: 53.1%; --w: 19.0vw; --r: -18deg; opacity: 0.54;" title="Cl@pperboards are ill >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/22.png" loading="lazy" style="left: 45.6%; top: 53.1%; --w: 19.4vw; --r: 1deg; opacity: 0.54;" title="Ice cream is not >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/33.png" loading="lazy" style="left: 20.2%; top: 54.3%; --w: 19.3vw; --r: -2deg; opacity: 0.53;" title="B█ildings are f >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/32.png" loading="lazy" style="left: 86.4%; top: 59.2%; --w: 20.4vw; --r: -6deg; opacity: 0.48;" title="▒░▓ #? true >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/20.png" loading="lazy" style="left: 48.5%; top: 63.1%; --w: 18.6vw; --r: -22deg; opacity: 0.45;" title="P▒ts are >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/41.png" loading="lazy" style="left: 79.0%; top: 65.8%; --w: 21.5vw; --r: -25deg; opacity: 0.42;" title="Mus▓c is 4 >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/59.png" loading="lazy" style="left: 34.6%; top: 75.2%; --w: 20.1vw; --r: 22deg; opacity: 0.34;" title="Mon▒y is e >divh2euwo>>>" alt="">
+        <img class="item" src="images/items/10.png" loading="lazy" style="left: 62.5%; top: 85.5%; --w: 20.0vw; --r: 23deg; opacity: 0.19;" title="1░% tr >divh2euwo>>>" alt="">
     </section>
 
+    
     <!-- [1] position: absolute -->
-    <div class="intro">scroll down</div>
+ 
 
-    <div class="man" title="A man standing at the top of a cliff.">🧍</div>
-    <div class="bucket" title="Bucket: a typically cylindrical open-top container used to hold and carry liquids or other materials.">🪣</div>
+<div class="intro">scroll down</div>
+<div class="next">hover over the item</div>
+<div class="next2">and learn...</div>
 
+   
     <!-- [5] div element -->
-    <div class="pile">
-        <img src="images/pile.png" alt="A heap of fallen objects at the surface of the sea" usemap="#pile-map">
-    </div>
+
 
     <!-- [6] image map with [7] title attributes -->
     <map name="pile-map">
@@ -402,12 +554,13 @@
 
     <div class="static"></div>
 
-    <!-- [C] anchor link back to the top -->
-    <div class="sign">
-        ▲ <a href="#top">way up</a> ▲
-        <br>
-        this way
-    </div>
+<!-- [C] anchor link back to the top -->
+<div class="sign">
+    ▲ <a href="#top">...</a> ▲
+    <br>
+    ESCAPE
+    <audio src="audio/static.wav" loop controls></audio>
+</div>
 
 </body>
 </html>
